@@ -615,18 +615,20 @@ const turnStage = device.querySelector('.split');
 const explanations = [...device.querySelectorAll('.turn-step')];
 const turnTrack = device.querySelector('.turn-track');
 const stepLinks = [...turnTrack.querySelectorAll('button')];
-stepLinks.forEach((button, i) =>
+stepLinks.forEach((button, i) => {
+  button.style.setProperty('--step', i);
   button.addEventListener('click', () => {
     if (!scrollRange) return;
     manualTurn = null;
     const top = scrollY + device.getBoundingClientRect().top - header.offsetHeight;
-    window.scrollTo({ top: top + scrollRange * [0, 0.5, 0.99][i], behavior: 'smooth' });
-  }),
-);
+    const destination = i / (stepLinks.length - 1);
+    window.scrollTo({ top: top + scrollRange * destination, behavior: 'smooth' });
+  });
+});
 let scrollRange = 0;
 let captionIndex = 0;
 
-// Keep the portrait in view while the three explanations pass. For short
+// Keep the portrait in view while the explanations pass. For short
 // windows and zoomed text, use the space the content needs in normal flow.
 function layoutPortrait() {
   device.classList.toggle('scroll-turn', !reduced.matches && innerHeight >= 620);
@@ -644,7 +646,8 @@ function portraitProgress() {
   return ease(1 - center, 0.14, 0.86);
 }
 function explainTurn(point) {
-  const active = Math.min(2, Math.floor(point * 3));
+  const progress = point * explanations.length;
+  const active = Math.min(explanations.length - 1, Math.floor(progress));
   if (active !== captionIndex) {
     explanations[captionIndex].classList.remove('is-current');
     explanations[active].classList.add('is-current');
@@ -652,7 +655,7 @@ function explainTurn(point) {
     stepLinks[active].setAttribute('aria-current', 'step');
     captionIndex = active;
   }
-  turnTrack.style.setProperty('--turn', point);
+  turnTrack.style.setProperty('--turn', progress);
 }
 function animateTurn(time) {
   const dt = previousTime ? Math.min(64, time - previousTime) : 16;

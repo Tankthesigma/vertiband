@@ -96,7 +96,7 @@
       <div class="detail">
         <div class="eyebrow">The redesign</div>
         <h2>Built for<br>every turn.</h2>
-        <p>VertiBand tracks your head angle during the Epley maneuver for positional vertigo. Your iPhone tells you which way to turn and how long to hold.</p>
+        <p>During the Epley maneuver, you can’t always see your screen. VertiBand tracks your head angle so your iPhone can tell you when to turn, adjust or hold.</p>
       </div>
       <div class="comparison">
         <h2>From headset to headband.</h2>
@@ -125,23 +125,29 @@
           <h2 id="band-title" class="sr-only">How VertiBand works</h2>
           <div class="turn-steps">
             <div class="turn-step copy is-current">
-              <div class="eyebrow">01 &nbsp; A first for VertiBand</div>
+              <div class="eyebrow">01 &nbsp; Positional vertigo (BPPV)</div>
+              <h3>Why the Epley<br><em>maneuver?</em></h3>
+              <p>When tiny crystals slip into an inner ear canal, turning your head can make the room seem to spin. The Epley maneuver uses a series of head movements to guide those crystals back where they belong.</p>
+            </div>
+            <div class="turn-step copy">
+              <div class="eyebrow">02 &nbsp; A first for VertiBand</div>
               <h3>Calibrate with<br><em>a single nod.</em></h3>
               <p>As you nod, the iPhone learns how the sensor sits on your forehead. Once you’re still, the app sets the starting point for each turn.</p>
             </div>
             <div class="turn-step copy">
-              <div class="eyebrow">02 &nbsp; Motion tracking</div>
+              <div class="eyebrow">03 &nbsp; Motion tracking</div>
               <h3>Your head moves.<br><em>Your phone responds.</em></h3>
               <p>The band sends each turn to your iPhone over Bluetooth. The app compares your head angle with five reference positions and says which way to adjust.</p>
             </div>
             <div class="turn-step copy">
-              <div class="eyebrow">03 &nbsp; Timing</div>
+              <div class="eyebrow">04 &nbsp; Timing</div>
               <h3>Thirty seconds,<br><em>timed for you.</em></h3>
               <p>The app times three holds during the Epley maneuver. A brief drift pauses the count. A larger or longer movement restarts it.</p>
             </div>
           </div>
           <div class="turn-track" role="group" aria-label="Jump to an explanation">
-            <button aria-current="step">Setup</button>
+            <button aria-current="step">Epley</button>
+            <button>Setup</button>
             <button>Tracking</button>
             <button>Timing</button>
           </div>
@@ -232,8 +238,8 @@
               <button class="clip" data-cue="b-15"><span>“Halfway. Fifteen seconds left.”</span></button>
             </div>
             <div class="sample" hidden>
-              <p>The review flags the first turn that went too far left and shows how steady each hold was.</p>
-              <button class="clip" data-cue="result-limit"><span>“This score measures band movement only. It can’t tell whether your symptoms improved.”</span></button>
+              <p>The review shows where you turned past the target and how steady you stayed during each hold.</p>
+              <button class="clip" data-cue="result-left"><span>“The band turned too far left before you settled.”</span></button>
             </div>
           </div>
         </div>
@@ -309,7 +315,12 @@
         <div class="questions">
           <details>
             <summary>What is BPPV?</summary>
-            <p>Benign paroxysmal positional vertigo is an inner ear condition that can cause a brief spinning sensation when the head changes position. A clinician can determine whether BPPV is the cause and whether the Epley maneuver is appropriate. <a href="https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/home-epley-maneuver">Read the Johns Hopkins guide.</a></p>
+            <p>Benign paroxysmal positional vertigo (BPPV) can make the room feel like it’s spinning for a few seconds when you roll over in bed or look up. It happens when tiny calcium crystals move into a part of the inner ear that senses motion.</p>
+          </details>
+          <details>
+            <summary>How does VertiBand help with the Epley maneuver?</summary>
+            <p>The Epley maneuver uses gravity and a sequence of head and body positions to move displaced crystals out of an inner ear canal. This can relieve the spinning caused by certain forms of BPPV. A clinician can tell you whether it’s right for you and which side is affected. <a href="https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/home-epley-maneuver">Read the Johns Hopkins guide to the Epley maneuver.</a></p>
+            <p>When you’re lying back and can’t see your phone, VertiBand tracks your head angle. The iPhone app tells you which way to adjust, counts down each hold and announces the next turn.</p>
           </details>
           <details>
             <summary>Can VertiBand tell me which ear is affected?</summary>
@@ -317,7 +328,7 @@
           </details>
           <details>
             <summary>What does the movement score mean?</summary>
-            <p>It describes how closely the band followed the app’s reference positions and how steadily it stayed there. It can’t tell whether symptoms have improved or whether the rest of the body was in the right position.</p>
+            <p>The score summarizes how closely the band matched the target angles and how steady it stayed. The review breaks the session down by position, so you can see which turns went past the target.</p>
           </details>
           <details>
             <summary>Where does session data go?</summary>
