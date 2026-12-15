@@ -3269,8 +3269,15 @@ body:not(.sub) .header::after {
   background: radial-gradient(ellipse 65% 92% at 73% 40%, #055d96, #0a3267 45%, #041939 86%, #031531);
   opacity: var(--depth,0);
 }
+.ear-scene .canal {
+  opacity: var(--flight, 0);
+  mask-image: linear-gradient(90deg, transparent, #0002 26%, #000 54%),
+    linear-gradient(0deg, transparent 3%, #000 24%);
+  mask-composite: intersect;
+}
 .ear-scene canvas {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
 }
@@ -3371,6 +3378,9 @@ body:not(.sub) .header::after {
   .anatomy .eyebrow { font-size: 10px; gap: 6px }
 }
 @media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .ear-scene .canal {
+    mask-image: linear-gradient(0deg, transparent 5%, #000 24%, #000 56%, transparent 83%);
+  }
   .anatomy-content {
     grid-template-columns: 100%;
     grid-template-rows: auto minmax(200px,1fr) auto;

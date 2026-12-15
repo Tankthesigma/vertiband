@@ -4,7 +4,28 @@
   const section = document.querySelector('.anatomy');
   const stage = section.querySelector('.anatomy-stage');
   const field = section.querySelector('.ear-field');
-  const canvas = section.querySelector('canvas');
+  const canvas = section.querySelector('.overview');
+  const tunnel = section.querySelector('.canal');
+  let renderFlight;
+  function prepareFlight() {
+    if (renderFlight !== undefined || reduced.matches) return;
+    try {
+      renderFlight = createCanal(tunnel);
+    } catch (error) {
+      console.warn('Using the exterior canal view.', error);
+      renderFlight = null;
+    }
+  }
+  tunnel.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    renderFlight = null;
+    repaint();
+  });
+  tunnel.addEventListener('webglcontextrestored', () => {
+    renderFlight = undefined;
+    prepareFlight();
+    repaint();
+  });
   const ctx = canvas.getContext('2d');
   const rail = section.querySelector('.ear-steps');
   const buttons = [...rail.querySelectorAll('button')];
@@ -123,7 +144,7 @@
     [-28,3,3.5],[-17,-5,5.3],[-13,9,4.5],[0,1,7],[9,-11,3.8],
     [12,10,5.3],[19,-2,4.7],[29,4,2.9],[-3,-12,2.2],
   ];
-  function crystals(s, travel) {
+  function crystals(s, travel, handoff) {
     const [x,y] = path(s);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
@@ -139,7 +160,14 @@
     grains.forEach(([ds,h,r],i) => {
       const [u,v,angle] = path(s+ds*(1+travel*.31));
       const n = h+Math.sin(s*.029+i*7)*1.8;
-      const px = u - n*Math.sin(angle), py = v + n*Math.cos(angle);
+      let px = u - n*Math.sin(angle), py = v + n*Math.cos(angle);
+      if (handoff) {
+        const {fx,fy,scale,tilt,projected,blend} = handoff;
+        const [dx,dy,size] = projected[i];
+        px = mix(px,fx+(dx*Math.cos(tilt)+dy*Math.sin(tilt))/scale,blend);
+        py = mix(py,fy+(dy*Math.cos(tilt)-dx*Math.sin(tilt))/scale,blend);
+        r = mix(r,size/scale,blend);
+      }
       circle(px,py+1.1,r*1.05,'#89491450');
       mineral(px,py,r, s*.024+i*5.4,angle+s*.01+i);
     });
@@ -205,6 +233,17 @@
     const settle = ramp(u,.17,.98);
     const s = mix(stops[phase],stops[phase+1],settle);
     const [px,py] = path(s);
+    // Glide from the outside view into the bore. Keep the overview as a
+    // fallback on devices without WebGL or with reduced motion enabled.
+    if (position > .1 && position < 4.9) prepareFlight();
+    const fly = renderFlight && !reduced.matches ?
+      ramp(position,1.25,1.65)*(1-ramp(position,3.53,3.93)) : 0;
+    let projected;
+    if (fly) {
+      const progress = clamp((position-1.25)/2.68);
+      projected = renderFlight(layout, progress, fly);
+    }
+    stage.style.setProperty('--flight',fly);
     const size = Math.min(fw*1.04,fh*1.08);
     const cx = l+fw*.5, cy = t+fh*.5;
     const outside = 1-ramp(inside,.24,.66);
@@ -213,8 +252,8 @@
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,w,h);
     ctx.imageSmoothingQuality = detail > .5 ? 'low' : 'medium';
-    if (depth) {
-      ctx.globalAlpha = depth;
+    if (depth && fly < 1) {
+      ctx.globalAlpha = depth*(1-fly);
       water(s,detail);
       ctx.globalAlpha = 1;
     }
@@ -233,16 +272,18 @@
       ctx.globalAlpha = 1;
       if (inside<.42) marker(ox,oy,size*.046*zoom,1-ramp(inside,.14,.42));
     }
-    if (inside>.16) {
+    if (inside>.16 && fly<1) {
       // First establish the whole canal. Then move the focal point onto the
       // moving group and push into a close shot with a little rotational drift.
       const open = ramp(inside,.16,1);
-      const scale = size/600 * (.12+.88*open) * (1+2.54*detail+.39*focus);
-      const fx = mix(295,px,focus), fy = mix(290,py,focus);
+      const scale = size/600 * (.12+.88*open) * (1+2.54*detail+.39*focus+fly*4.9);
+      const lock = renderFlight && !reduced.matches ? Math.max(focus, ramp(position,1.04,1.38)*(1-ramp(position,3.95,4.28))) : focus;
+      const fx = mix(295,px,lock), fy = mix(290,py,lock);
       ctx.save();
-      ctx.globalAlpha = ramp(inside,.16,.64);
+      ctx.globalAlpha = ramp(inside,.16,.64)*(1-fly);
       ctx.translate(cx,cy);
-      ctx.rotate(.16*Math.sin(s*.007)*focus);
+      const tilt = .16*Math.sin(s*.007)*focus;
+      ctx.rotate(tilt);
       ctx.scale(scale,scale);
       ctx.translate(-fx,-fy);
       if (ear.naturalWidth) {
@@ -252,7 +293,8 @@
         const sw = Math.min(600,fx+half)-x, sh = Math.min(600,fy+half)-y;
         const k = ear.naturalWidth/600;
         ctx.drawImage(ear,x*k,y*k,sw*k,sh*k,x,y,sw,sh);
-        crystals(s,phase===0||phase===4?0:Math.sin(settle*Math.PI));
+        const handoff = projected && {fx,fy,scale,tilt,projected,blend:ramp(fly,.01,.48)};
+        crystals(s,phase===0||phase===4?0:Math.sin(settle*Math.PI),handoff);
       }
       ctx.restore();
     }

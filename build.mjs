@@ -11,6 +11,7 @@ for (const file of [
   'tokens.css',
   'site.js',
   'epley.js',
+  'canal.js',
   'studio.js',
   'motion.js',
   'assets/current',
