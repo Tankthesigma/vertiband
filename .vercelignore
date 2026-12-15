@@ -1,0 +1,10 @@
+.git
+chat/
+ios/
+*.md
+assets/CLAUDE.md
+.env*
+dist/
+node_modules/
+
+.preview/

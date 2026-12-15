@@ -1,3 +1,5 @@
+> Historical April prototype. See [the website guide](WEBSITE.md) for the current site and build.
+
 # VertiBand — Project Handoff
 
 > Last updated: 2026-04-19
@@ -47,7 +49,7 @@ bookworm, 2 GB RAM) with an MPU6050 IMU on I²C bus 1 at `0x68`, a PiSugar
 battery at `0x32`, and audio over the 3.5mm jack → external amp → speaker.
 
 - **LAN IP**: `192.168.254.53` (joined `KINETIC_f798e0` Wi-Fi)
-- **SSH user**: `zavierhayat`, password: `password` (lowercase, as of 2026-04-17).
+- The historical Raspberry Pi login was exposed. Rotate old credentials before reuse.
   The SSH pubkey at `~/.ssh/id_ed25519.pub` on the Windows machine is already
   in `zavierhayat@raspberrypi:~/.ssh/authorized_keys` — key auth works.
 - **Also on the Mac**, to enable key auth from there: run once on the Pi
@@ -180,8 +182,8 @@ No gradients, no neon, no glowing LEDs on device images.
 
 | Thing | Where |
 |---|---|
-| Pi SSH password | Chat history; 2026-04-17 message from Zavier |
-| Pi Wi-Fi password | Inferred from Windows via `netsh wlan show profile` on `sigmapc` |
+
+
 | Gemini API key | Not yet created. Use `aistudio.google.com/app/apikey` |
 | GCP project | `vertiband-1776463837`, owner `puneethere2002@gmail.com` |
 | GCP billing | Account `01E641-8FFDF1-D5877D`, $262/$300 free trial + $1000 GenAI App Builder credit |
