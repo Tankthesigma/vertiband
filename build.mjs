@@ -9,13 +9,17 @@ for (const file of [
   'for-clinicians.html',
   'live-gyro.html',
   'tokens.css',
-  'palette.js',
   'site.js',
   'studio.js',
   'motion.js',
   'assets/current',
 ]) {
-  await cp(new URL(file, import.meta.url), new URL(file, out), { recursive: true });
+  await cp(new URL(file, import.meta.url), new URL(file, out), {
+    recursive: true,
+    // Only the Tidal Blue film is linked on the public site.
+    filter: (path) =>
+      !/VertiBand-intro(?:-\w+)?\.mp4$/.test(path) || path.endsWith('VertiBand-intro-tide.mp4'),
+  });
 }
 
 // Embedded type keeps the exported pages legible when opened via file:// as well as HTTPS.
@@ -55,8 +59,3 @@ for (const [tag, cue] of html.matchAll(/class="clip" data-cue="([a-z0-9-]+)"/g))
   );
 }
 await writeFile(home, html);
-
-// The review tool is only included when building the local preview.
-if (process.argv.includes('--compare')) {
-  await cp(new URL('compare.html', import.meta.url), new URL('compare.html', out));
-}

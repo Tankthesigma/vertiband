@@ -10,30 +10,8 @@
   font-weight: 100 900;
   font-display: swap;
 }
-/* The same color roles drive the site and the miniature swatches in the picker. */
-[data-palette='cobalt'] {
-  --studio: #e0e9fb;
-  --studio-edge: #acc3ec;
-  --floor: #b1c9f2;
-  --sky-shadow: #233f79;
-  --lit: #ffffff;
-  --letters: #123fd0;
-  --face: #131519;
-  --key: #123fd0;
-  --on-key: #ffffff;
-  --night: #121419;
-  --signal: #a5c1ff;
-  --wave: #527ded;
-  --sheet: #eaf0fd;
-  --footer: #123fd0;
-  --footer-ink: #fff;
-  --action: #123fd0;
-  --paper: #f7f9ff;
-  --mark: none;
-}
 /* Tidal Blue keeps the cobalt mark. Aqua highlights spoken feedback. */
-:root,
-[data-palette='tide'] {
+:root {
   --studio: #e1f2f8;
   --studio-edge: #a3d3e1;
   --floor: #93c9e4;
@@ -53,96 +31,6 @@
   --action: #123fd0;
   --paper: #f7fbfe;
   --mark: none;
-}
-:root[data-palette='tide'] .listen {
-  --key: #075f81;
-}
-[data-palette='midnight'] {
-  --studio: #0b132b;
-  --lit: #3a506b;
-  --letters: #e4edfa;
-  --face: #f4f7ff;
-  --key: #d3e3fb;
-  --on-key: #0b132b;
-  --night: #1c2541;
-  --signal: #b8d4ff;
-  --wave: #779bdb;
-  --sheet: #e8eef6;
-  --footer: #0b132b;
-  --footer-ink: #d3e3fb;
-  --action: #304b76;
-  --paper: #f5f7fb;
-  --mark: brightness(0) invert(1);
-}
-[data-palette='breeze'] {
-  --studio: #eaebed;
-  --lit: #fcfdff;
-  --letters: #016989;
-  --face: #142b35;
-  --key: #016989;
-  --on-key: #fff;
-  --night: #132e3b;
-  --signal: #b1d3df;
-  --wave: #66b4cf;
-  --sheet: #d8e4ea;
-  --footer: #a3bac3;
-  --footer-ink: #092b39;
-  --action: #016989;
-  --paper: #f9fafb;
-  --mark: none;
-}
-[data-palette='sky'] {
-  --studio: #bfe9e7;
-  --lit: #d8f3f5;
-  --letters: #1c4966;
-  --face: #102f45;
-  --key: #1c4966;
-  --on-key: #fff;
-  --night: #12334a;
-  --signal: #bfe9e7;
-  --wave: #62b6cb;
-  --sheet: #e3f4f6;
-  --footer: #62b6cb;
-  --footer-ink: #0c2c43;
-  --action: #1c4966;
-  --paper: #f6fbfc;
-  --mark: none;
-}
-[data-palette='blush'] {
-  --studio: #f6dce5;
-  --lit: #fff1f5;
-  --letters: #851740;
-  --face: #391327;
-  --key: #851740;
-  --on-key: #fff8fa;
-  --night: #301425;
-  --signal: #ffbcd4;
-  --wave: #e06691;
-  --sheet: #f7eaf0;
-  --footer: #ea97b7;
-  --footer-ink: #421029;
-  --action: #8b1741;
-  --paper: #fffafd;
-  --mark: none;
-}
-[data-palette='peach'] {
-  --studio: #ffdfc9;
-  --lit: #fff2e8;
-  --letters: #953519;
-  --face: #3d2019;
-  --key: #8e3018;
-  --on-key: #fffaf5;
-  --night: #301e1c;
-  --signal: #ffbea0;
-  --wave: #f18f68;
-  --sheet: #faede4;
-  --footer: #ffa178;
-  --footer-ink: #482016;
-  --action: #903314;
-  --paper: #fffaf6;
-  --mark: none;
-}
-:root {
   --ink: #0a0b0e;
   --accent: var(--action);
   --muted: #4b4f57;
@@ -890,7 +778,7 @@ footer a:hover {
   z-index: -2;
 }
 /* The pool of light follows the camera. The window light stays fixed in the studio. */
-:root:is([data-palette='cobalt'], [data-palette='tide']) .light-field {
+:root .light-field {
   --floor-y: min(78%, calc(54% + 22vw));
   background:
     radial-gradient(
@@ -918,7 +806,7 @@ footer a:hover {
       var(--studio) 116%
     );
 }
-:root:is([data-palette='cobalt'], [data-palette='tide']) .light-field::before {
+:root .light-field::before {
   content: '';
   position: absolute;
   inset: 0 -6%;
@@ -941,23 +829,23 @@ footer a:hover {
   opacity: 0.68;
   mask-image: linear-gradient(black, transparent 78%);
 }
-:root:is([data-palette='cobalt'], [data-palette='tide']) .product {
+:root .product {
   background: radial-gradient(ellipse 62% 50% at 72% 44%, #fff 4%, transparent 95%), var(--sheet);
 }
 @media (max-width: 740px) and (min-height: 541px) {
-  :root:is([data-palette='cobalt'], [data-palette='tide']) .light-field {
+  :root .light-field {
     --floor-y: min(60%, calc(44% + 35vw));
     --contact: 32% 1.5%;
     --penumbra: 45% 3.5%;
   }
 }
 
-:root:is([data-palette='cobalt'], [data-palette='tide']) body:not(.sub) .header.solid {
+:root body:not(.sub) .header.solid {
   background:
     linear-gradient(116deg, transparent 8%, #ffffff70 28%, transparent 64%),
-    color-mix(in srgb, var(--studio) 91%, transparent);
+    var(--studio);
 }
-:root:is([data-palette='cobalt'], [data-palette='tide']) :is(.research, #faq) {
+:root :is(.research, #faq) {
   background: linear-gradient(
     121deg,
     var(--sheet) -10%,
@@ -1364,6 +1252,7 @@ footer a:hover {
   line-height: 1.11;
 }
 .listen {
+  --key: #075f81;
   color: var(--face);
   gap: 12px;
   margin-top: 20px;
@@ -2238,6 +2127,11 @@ input[type='range'] {
 
 /* A deck of four recordings, arranged in the order heard in a session. */
 #app {
+  /* Blush is confined to the audio walkthrough. */
+  --night: #301425;
+  --signal: #ffbcd4;
+  --ice: var(--signal);
+  --wave: #e06691;
   overflow: clip;
   background: var(--night);
 }
@@ -2838,64 +2732,6 @@ body:not(.sub) .header:after {
   animation: app-screen 0.32s ease-out;
 }
 
-/* Tidal Blue keeps the dark phone screens on a light, quiet surface. */
-:root[data-palette='tide'] #app {
-  --ink: #102542;
-  --muted: #3d5269;
-  --accent: var(--action);
-  --ice: var(--action);
-  --hair: #163b612e;
-  color: var(--ink);
-  --signal: #075f81;
-  --wave: #5cacd5;
-  background: #f5f9fc;
-  border-block: 1px solid var(--hair);
-}
-:root[data-palette='tide'] #app :is(.play-tour, .clip .icon) {
-  color: white;
-  background: var(--action);
-}
-:root[data-palette='tide']
-  #app
-  :is(.play-tour:hover, .play-tour.running, .clip:hover .icon, .clip.playing .icon) {
-  background: var(--ink);
-}
-:root[data-palette='tide'] #app :is(.eyebrow span, .sample p, .cue-switch button),
-:root[data-palette='tide'] #app .cue-switch button::before {
-  color: var(--muted);
-}
-:root[data-palette='tide'] #app .cue-switch :is(button:hover, [aria-pressed='true']),
-:root[data-palette='tide'] #app .cue-switch [aria-pressed='true']::before {
-  color: var(--action);
-}
-:root[data-palette='tide'] #app .ribbon {
-  --ice: #267cac;
-  opacity: 0.68;
-}
-:root[data-palette='tide'] #app .peaks {
-  background: linear-gradient(
-    to right,
-    var(--action) var(--played, 0%),
-    var(--signal) var(--played, 0%)
-  );
-}
-:root[data-palette='tide'] #app .clip.playing .peaks {
-  --signal: #82afca;
-}
-:root[data-palette='tide'] .phone {
-  box-shadow:
-    inset 0 0 0 1px #f5f9ff66,
-    1px 0 0 #323d4a,
-    3px 0 0 #777f8c,
-    4px 0 0 #333942,
-    0 16px 25px -10px #17334a42;
-  color: white;
-}
-:root[data-palette='tide'] .active .phone {
-  box-shadow:
-    0 0 0 1px #0f2841,
-    0 17px 32px -8px #17334a54;
-}
 /* The question comes first. Its answer and the people behind it share the second row. */
 .story {
   background: var(--story-bg, var(--night));
@@ -3269,123 +3105,12 @@ body:not(.sub) .header::after {
 .hero .film-controls :focus-visible {
   outline-color: var(--ice);
 }
-html:not([data-palette]) .palette {
-  display: none;
-}
-.utilities,
-.palette summary,
-.palette button {
+.utilities {
   display: flex;
   align-items: center;
   white-space: nowrap;
 }
-.utilities {
-  gap: clamp(10px, 1.25vw, 25px);
-}
-.palette {
-  position: relative;
-  font-size: 14px;
-  letter-spacing: -0.02em;
-  font-weight: 510;
-}
-.palette summary {
-  gap: 7px;
-  min-height: 42px;
-  padding: 0 9px;
-  border-radius: 24px;
-}
-.palette summary:hover,
-.palette[open] summary {
-  background: color-mix(in srgb, currentColor 8%, transparent);
-}
-.palette i {
-  border-radius: 50%;
-  width: 20px;
-  height: 20px;
-  flex: none;
-  box-shadow:
-    inset 0 0 0 1px #0002,
-    0 0 0 1px #ffffff70;
-  background: linear-gradient(135deg, var(--studio) 49%, var(--letters) 51%);
-}
-.palette summary .icon {
-  width: 14px;
-  transition: rotate 0.2s;
-}
-.palette[open] .icon {
-  rotate: 180deg;
-}
-.palette [role='group'] {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  width: 212px;
-  max-height: calc(100dvh - var(--bar) - 24px);
-  overflow-y: auto;
-  padding: 6px;
-  border: 1px solid #1217211f;
-  background: #fff;
-  border-radius: 17px;
-  box-shadow: 0 12px 38px #0a172529;
-  color: #131519;
-  animation: app-screen 0.18s ease-out;
-}
-.palette button {
-  --sample: var(--footer);
-  width: 100%;
-  padding: 10px 14px;
-  gap: 12px;
-  min-height: 48px;
-  background: transparent;
-  border-radius: 11px;
-}
-.palette button i {
-  width: 36px;
-  height: 22px;
-  border-radius: 6px;
-  background: linear-gradient(90deg, var(--studio) 33%, var(--sample) 33% 66%, var(--letters) 66%);
-}
-.palette button[data-palette='tide'] {
-  --sample: #71bddd;
-}
-.palette button[data-palette='midnight'] {
-  --sample: var(--lit);
-}
-.palette button[data-palette='cobalt'] {
-  --sample: var(--night);
-}
-@media (min-width: 1171px) {
-  .palette {
-    min-width: 159px;
-    display: flex;
-    justify-content: flex-end;
-  }
-}
-.palette button:hover,
-.palette button:focus-visible {
-  background: #f1f3f6;
-}
-.palette button:focus-visible {
-  outline-offset: -2px;
-  outline: 2px solid var(--action);
-}
-.palette button[aria-pressed='true']::after {
-  content: '';
-  width: 6px;
-  height: 11px;
-  margin: -3px 0 0 auto;
-  border: solid var(--action);
-  border-width: 0 2px 2px 0;
-  rotate: 45deg;
-}
 @media (min-width: 901px) and (max-width: 1170px), (max-width: 580px) {
-  .palette summary span {
-    display: none;
-  }
-  .palette summary {
-    gap: 4px;
-    padding-inline: 5px;
-  }
   .bar {
     gap: 12px;
   }
@@ -3401,28 +3126,16 @@ html:not([data-palette]) .palette {
   .utilities {
     margin-left: auto;
   }
-  .palette [role='group'] {
-    right: -92px;
-  }
 }
 @media (max-width: 480px) {
   .bar,
   .utilities {
     gap: 5px;
   }
-  .palette summary {
-    gap: 2px;
-    padding: 0 3px;
-  }
   .header .clinical {
     font-size: 12px;
     gap: 5px;
     padding-inline: 10px;
-  }
-  .palette [role='group'] {
-    position: fixed;
-    top: calc(var(--bar) - 5px);
-    right: var(--gutter);
   }
 }
 @media (max-width: 377px) {
@@ -3432,12 +3145,6 @@ html:not([data-palette]) .palette {
   .header .clinical .icon,
   .sub .header .clinical span {
     display: none;
-  }
-  .palette summary .icon {
-    display: none;
-  }
-  .palette summary {
-    padding-inline: 7px;
   }
   .header .bar .clinical {
     font-size: 12px;

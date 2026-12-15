@@ -1,6 +1,6 @@
 # VertiBand website
 
-[www.vertiband.us](https://www.vertiband.us/) and [vertiband.us](https://vertiband.us/) point to the [Vercel project](https://vercel.com/tankthesigmas-projects/vertiband). Its production Git branch is [Tankthesigma/vertiband on main](https://github.com/Tankthesigma/vertiband/tree/main). On December 15, 2026, Vercel reported production revision [6443f4a](https://github.com/Tankthesigma/vertiband/commit/6443f4a1c373e11eabba882031891b0045413d56). The live page and the homepage in that revision had the same SHA-256 digest.
+[www.vertiband.us](https://www.vertiband.us/) and [vertiband.us](https://vertiband.us/) point to the [Vercel project](https://vercel.com/tankthesigmas-projects/vertiband). Its production Git branch is [Tankthesigma/vertiband on main](https://github.com/Tankthesigma/vertiband/tree/main).
 
 This repository contains the public site and older project archives. The current prototype app and firmware are maintained separately. The Swift app in `ios/` and the April handoff refer to the older hardware.
 
@@ -15,13 +15,9 @@ python3 -m http.server 4574 --bind 127.0.0.1 --directory dist
 
 Open [the local preview](http://127.0.0.1:4574/). Rebuild after editing. Vercel uses the same build command and serves only `dist/`. The build needs no dependency installation. Publishing to the production branch changes the live site.
 
-## Compare colors locally
+## Site colors
 
-Use the color circle in the header on any page. [Tidal Blue](http://127.0.0.1:4574/?palette=tide) is the default. [Cobalt](http://127.0.0.1:4574/?palette=cobalt), [Midnight](http://127.0.0.1:4574/?palette=midnight), [Ocean Breeze](http://127.0.0.1:4574/?palette=breeze), [Summer Sky](http://127.0.0.1:4574/?palette=sky), [Blush](http://127.0.0.1:4574/?palette=blush) and [Peach](http://127.0.0.1:4574/?palette=peach) can also be opened directly. A palette link overrides the saved choice on this browser. [palette.js](palette.js) manages the menu, preference and film link. The color definitions are at the top of [tokens.css](tokens.css).
-
-Run `node build.mjs --compare` to include the [local comparison page](http://127.0.0.1:4574/compare.html) when serving the preview. Use the top right menu to compare [Cobalt and Tidal Blue in the app section](http://127.0.0.1:4574/compare.html?pair=mix#app) or another pair, or choose a color inside either preview. Scroll either side, select a section or click a name for a full-width view. Comparison choices leave the stored site preference unchanged. The default build leaves this page out.
-
-Tidal Blue keeps the lit product background. The app walkthrough uses a light surface around unmodified app screenshots. The cobalt founder section opens with the question behind the project. Both portraits link to LinkedIn. The homepage labels the transmission test and simulated sequences. The clinician brief explains what remains untested.
+Tidal Blue is fixed across all three pages. Only the [iPhone walkthrough](https://www.vertiband.us/#app) uses light pink controls, text highlights and waveforms on plum. The app screenshots retain their original colors. Edit the site colors under `:root` and the walkthrough colors under `#app` in [tokens.css](tokens.css). The cobalt founder section opens with the question behind the project. Both portraits link to LinkedIn. The homepage labels the transmission test and simulated sequences. The clinician brief explains what remains untested.
 
 ## Where to edit
 
@@ -38,7 +34,7 @@ Tidal Blue keeps the lit product background. The app walkthrough uses a light su
 
 The same camera path in [site.js](site.js) powers the guided film and native vertical scroll. Drag sideways to turn the band, drag vertically with a mouse to change the elevation or use the arrow keys with a rotation control focused. Select the center button to reset the view. Escape exits playback or a close-up. The page releases the camera on exit and stops rendering once it settles.
 
-The [standalone film](assets/current/VertiBand-intro-tide.mp4) is a silent 1600 × 900 export at 30 fps with the website controls hidden. The live WebGL film has a pause button and a seek bar. If motion is reduced or the viewport is very short, the comparison appears below the interactive band and the film opens only on request. Browsers without WebGL use the image sequence and the standalone film. When changing the story or model, refresh all seven exports and the Tidal Blue social sharing image.
+The [standalone film](assets/current/VertiBand-intro-tide.mp4) is a silent 1600 × 900 export at 30 fps with the website controls hidden. The live WebGL film has a pause button and a seek bar. If motion is reduced or the viewport is very short, the comparison appears below the interactive band and the film opens only on request. Browsers without WebGL use the image sequence and the standalone film. When changing the story or model, refresh the Tidal Blue film and the Tidal Blue social sharing image.
 
 The How it works section uses 101 portrait views at one-degree intervals. Scroll down or up to rotate the head between −45° and +45° as the calibration, tracking and hold timing explanations change. Select Setup, Tracking or Timing to jump between explanations. Drag the model or use the slider to explore up to ±50°. The rotation is a view of the product, not an exercise. With reduced motion the three explanations appear together and only manual rotation is enabled.
 

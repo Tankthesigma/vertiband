@@ -727,17 +727,9 @@ function setupAppPreview() {
   const viewer = section.querySelector('dialog');
   const ribbon = section.querySelector('canvas');
   const ctx = ribbon.getContext('2d');
-  let waveColor, edgeColor;
-  function readColors() {
-    const style = getComputedStyle(ribbon);
-    waveColor = style.getPropertyValue('--wave');
-    edgeColor = style.getPropertyValue('--ice');
-  }
-  readColors();
-  addEventListener('palettechange', () => {
-    readColors();
-    drawSoon();
-  });
+  const ribbonStyle = getComputedStyle(ribbon);
+  const waveColor = ribbonStyle.getPropertyValue('--wave');
+  const edgeColor = ribbonStyle.getPropertyValue('--ice');
   let selected = choices.findIndex((button) => button.getAttribute('aria-pressed') === 'true');
   let visible = false,
     raf = 0;
