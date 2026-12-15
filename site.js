@@ -19,9 +19,9 @@ function trackPage() {
     if (section.id === 'redesign')
       return (
         scrollY > innerHeight * 0.25 &&
-        document.getElementById('device').getBoundingClientRect().top > innerHeight * 0.35
+        document.getElementById('bppv').getBoundingClientRect().top > innerHeight * 0.35
       );
-    const end = section.id === 'device' ? section.nextElementSibling.getBoundingClientRect().bottom : rect.bottom;
+    const end = section.id === 'device' ? document.getElementById('tracking').getBoundingClientRect().bottom : rect.bottom;
     return rect.top <= innerHeight * 0.35 && end > innerHeight * 0.35;
   });
   links.forEach((link, i) => {

@@ -3415,3 +3415,122 @@ body:not(.sub) .header::after {
 @media (prefers-reduced-motion: reduce) {
   .ear-copy > div:not([hidden]) { animation: none }
 }
+
+/* From the sensation of vertigo to the inner ear. */
+@media (min-width: 901px) and (max-width: 1250px) {
+  .bar nav { gap: 1.55vw }
+  .bar nav a { font-size: clamp(12px, 1.27vw, 15px); white-space: nowrap }
+}
+#bppv {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  background: #081322;
+  color: white;
+  --accent: #b6e8ff;
+}
+#bppv img, #bppv::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#bppv::after {
+  content: '';
+  background: linear-gradient(90deg,#04101ee0 0%,#09142694 37%,transparent 65%);
+}
+#bppv .wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding-block: clamp(72px,9vw,182px);
+  min-height: min(860px,86svh);
+}
+#bppv h2 { font-size: clamp(49px,6.2vw,111px); line-height:.98 }
+#bppv p, .benefit-copy p {
+  font-size: clamp(17px,1.44vw,24px);
+  line-height: 1.48;
+  letter-spacing: -.019em;
+}
+#bppv p {
+  color: #e5f2ff;
+  max-width: min(39ch,44vw);
+  margin-top: clamp(24px,2.4vw,47px);
+}
+#bppv strong { color:white; font-weight:620 }
+#bppv .link, #benefits .link { color: var(--accent); margin-top: 33px }
+#bppv .link:hover .icon, #benefits .link:hover .icon { translate: 0 3px }
+#benefits {
+  color: white;
+  --accent: #bcf0ff;
+  background: var(--letters);
+}
+#benefits .wrap {
+  display: grid;
+  grid-template-columns: 1fr .92fr;
+  gap: 8%;
+  align-items: center;
+  max-width: 1370px;
+  padding-block: clamp(70px,8vw,145px);
+}
+#benefits h2 {
+  font-size: clamp(43px,5.5vw,89px);
+  line-height: 1;
+  text-wrap: initial;
+  text-indent: -.43em;
+  padding-left: .43em;
+}
+.benefit-copy h3 { font-weight: 550; font-size: clamp(24px,2.06vw,36px); letter-spacing: -.04em }
+.benefit-copy p { font-size: clamp(16px,1.32vw,21px); margin-top: .72em; color:#edf5ff }
+.benefit-copy p + h3 { margin-top: 1.15em }
+.answer {
+  display: inline-flex;
+  text-align: left;
+  align-items: center;
+  margin-top: 32px;
+  color: white;
+  font-size: clamp(15px,1.32vw,23px);
+  gap: 15px;
+}
+.answer .play {
+  flex: none;
+  width: clamp(47px,4.6vw,73px);
+  background: var(--accent);
+  color: var(--face);
+  border: 0;
+}
+.answer:is(:hover,.playing) .play { background: white }
+:is(#benefits,#bppv) :focus-visible { outline-color:white }
+@media (max-width: 740px) {
+  #bppv img { object-position: 78% center }
+  #bppv::after { background: linear-gradient(0deg,#040f20 3%,#041122e8 35%,#04112297 58%,transparent 85%) }
+  #bppv .wrap {
+    min-height: min(91svh,840px);
+    padding-block: max(210px,33svh) 54px;
+    justify-content: flex-end;
+  }
+  #bppv .eyebrow, #benefits .eyebrow { margin-bottom: 19px }
+  #bppv p { max-width: 38ch; margin-top: 18px; font-size:clamp(16px,4.3vw,19px) }
+  #bppv h2, #benefits h2 { font-size: clamp(37px,11vw,62px) }
+  #benefits .wrap { grid-template-columns: 1fr; gap: 36px; padding-block: 57px }
+  #benefits .answer { margin-top: 22px; gap: 12px }
+  .benefit-copy { padding-top: 27px; border-top: 1px solid #c2eaff63 }
+}
+
+.meaning {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .85em 1em;
+  padding-bottom: 1.35em;
+  font-size: clamp(16px, 1.18vw, 19px);
+  line-height: 1.48;
+}
+.meaning dt { color:var(--action); font-weight:610 }
+.meaning dd { color:var(--muted) }
+@media (max-width: 460px) {
+  .meaning { grid-template-columns: 1fr; gap: .2em }
+  .meaning dd + dt { margin-top: .55em }
+}

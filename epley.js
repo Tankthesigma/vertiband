@@ -220,6 +220,61 @@
     portrait(index).draw(x,y,r*1.95);
     ctx.restore();
   }
+  // The miniature uses the same coordinates as the full-size cutaway.
+  // Keep it in view while the main camera is travelling inside the canal.
+  function earMap(s,alpha) {
+    if (!ear.naturalWidth || !alpha) return;
+    const {compact,fw,fh,l,t} = layout;
+    const r = Math.min(fh*.117,fw*.109,82);
+    const x = l+fw-r, y = compact?t+1.35*r:t+fh-r*1.16;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    circle(x,y,r,'#041c3ced');
+    ctx.strokeStyle = '#c8ecff99';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.translate(x-r,y-r);
+    ctx.scale(r/300,r/300);
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(ear,0,0,600,600);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (let d=0;d<s;d+=5) {
+      const [x,y] = path(d);
+      ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle = '#ffdc88';
+    ctx.lineWidth = 11;
+    ctx.stroke();
+    const [a,b] = path(s);
+    glow(a,b,79,'#ffb817','#ffc75a00');
+    circle(a,b,34,'white');
+    circle(a,b,24,'#ffac11');
+    ctx.restore();
+  }
+  function crystalLabel(x,y,alpha) {
+    const {fw,fh,l,t} = layout;
+    const font = clamp(fw*.023,12,18);
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.font = '550 '+font+'px Geist, sans-serif';
+    const text = 'Calcium crystals';
+    const width = ctx.measureText(text).width;
+    const right = Math.min(l+fw,x+fw*.34);
+    const baseline = Math.min(t+fh-font*.68,y+fh*.143);
+    if (baseline-y > font*1.7) {
+      ctx.strokeStyle = '#ffda79';
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(x,y+font*.7);
+      ctx.lineTo(x+font,baseline-font*1.34);
+      ctx.lineTo(right,baseline-font*1.34);
+      ctx.stroke();
+      ctx.fillStyle = '#ffe096';
+      ctx.fillText(text,right-width,baseline);
+    }
+    ctx.restore();
+  }
   function illustrate(position) {
     const {w,h,l,t,fw,fh,compact,dpr} = layout;
     const phase = Math.min(last-1,Math.floor(position));
@@ -272,6 +327,8 @@
       ctx.globalAlpha = 1;
       if (inside<.42) marker(ox,oy,size*.046*zoom,1-ramp(inside,.14,.42));
     }
+    const label = ramp(position,.77,.95)*(1-ramp(position,1.03,1.19));
+    let anchor;
     if (inside>.16 && fly<1) {
       // First establish the whole canal. Then move the focal point onto the
       // moving group and push into a close shot with a little rotational drift.
@@ -293,6 +350,7 @@
         const sw = Math.min(600,fx+half)-x, sh = Math.min(600,fy+half)-y;
         const k = ear.naturalWidth/600;
         ctx.drawImage(ear,x*k,y*k,sw*k,sh*k,x,y,sw,sh);
+        if (label) anchor = ctx.getTransform().transformPoint({x:px, y:py});
         const handoff = projected && {fx,fy,scale,tilt,projected,blend:ramp(fly,.01,.48)};
         crystals(s,phase===0||phase===4?0:Math.sin(settle*Math.PI),handoff);
       }
@@ -307,6 +365,9 @@
     ctx.restore();
     const inset = ramp(position,.78,.99)*(1-ramp(position,4.42,4.55));
     if (inset) orientation(Math.max(33,Math.round(orientationPhase*32)),inset);
+    const locator = ramp(position,1.19,1.48)*(1-ramp(position,3.88,4.23));
+    earMap(s,locator);
+    if (anchor) crystalLabel(anchor.x/dpr,anchor.y/dpr,label);
     rail.style.setProperty('--phase',position);
     const next = position < .67 ? 0 : Math.min(last, Math.floor(position+.61));
     if (next !== step) {

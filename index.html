@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VertiBand — Voice guidance for the Epley maneuver</title>
-  <meta name="description" content="Explore VertiBand, a research prototype that pairs a motion-sensing headband with an iPhone to give spoken cues during the Epley maneuver for BPPV.">
+  <meta name="description" content="Learn why rolling over can make the room spin, how the Epley maneuver helps with BPPV and how VertiBand brings spoken guidance home between visits.">
   <meta name="theme-color" content="#e1f2f8">
   <link rel="canonical" href="https://www.vertiband.us/">
   <meta property="og:title" content="VertiBand — Guidance for every turn">
@@ -35,6 +35,7 @@
       <a class="brand" href="#home" aria-label="VertiBand home"><img src="assets/current/mark.svg" width="40" height="40" alt="">VertiBand</a>
       <nav id="navigation" aria-label="Main">
         <a href="#redesign">Redesign</a>
+        <a href="#bppv">What is BPPV?</a>
         <a href="#device">How it works</a>
         <a href="#app">App</a>
         <a href="#evidence">Research</a>
@@ -97,8 +98,8 @@
       </div>
       <div class="detail">
         <div class="eyebrow">The redesign</div>
-        <h2>Built for<br>every turn.</h2>
-        <p>During the Epley maneuver, you can’t always see your screen. VertiBand tracks your head angle so your iPhone can tell you when to turn, adjust or hold.</p>
+        <h2>Guidance<br>to go.</h2>
+        <p>VertiBand tracks your head angle. Your iPhone talks you through the Epley maneuver your therapist taught you, even when you’re away from home and offline.</p>
       </div>
       <div class="comparison">
         <h2>From headset to headband.</h2>
@@ -121,6 +122,16 @@
       <div id="redesign" aria-hidden="true"></div>
     </section>
 
+    <section id="bppv" aria-labelledby="bppv-title">
+      <img src="assets/current/morning.webp" width="1672" height="941" alt="" loading="lazy">
+      <div class="wrap">
+        <div class="eyebrow">What is BPPV?</div>
+        <h2 id="bppv-title">You roll over.<br><em>The room spins.</em></h2>
+        <p>One possible cause is <strong>benign paroxysmal positional vertigo</strong>, or BPPV. That long name describes a short burst of spinning triggered by a change in head position, like looking up or turning in bed.</p>
+        <a class="link" href="#device">See inside the ear <svg class="icon down" aria-hidden="true"><use href="#right"/></svg></a>
+      </div>
+    </section>
+
     <section id="device" class="anatomy" aria-labelledby="epley-title">
       <div class="anatomy-stage">
         <div class="ear-scene" aria-hidden="true">
@@ -129,31 +140,37 @@
         </div>
         <div class="wrap anatomy-content">
           <div class="ear-text">
-            <div class="eyebrow" id="epley-title">The Epley maneuver <span>/</span> Left ear example</div>
+            <span class="sr-only" id="epley-title">How the Epley maneuver works in the left inner ear</span>
             <div class="ear-copy" aria-live="polite" aria-atomic="true">
               <div>
-                <h2>Why the room <em>spins.</em></h2>
-                <p>In one form of positional vertigo (BPPV), tiny crystals slip into a canal in the inner ear. When they move, the room can seem to spin.</p>
+                <div class="eyebrow">BPPV <span>/</span> Left inner ear</div>
+                <h2>A false sense <em>of motion.</em></h2>
+                <p>In BPPV, tiny calcium crystals can slip into a fluid-filled loop in your inner ear. When they shift, your brain can think you’re still turning after you’ve stopped.</p>
               </div>
               <div hidden>
-                <h2>The first <em>turn.</em></h2>
-                <p>The gold flecks are loose crystals in the posterior canal. The first turn lines up the canal so gravity can help move them out.</p>
+                <div class="eyebrow">The Epley maneuver <span>/</span> Left ear</div>
+                <h2>Moving the <em>crystals back.</em></h2>
+                <p>For this type of BPPV, a physical therapist may use the Epley maneuver. It’s a series of turns and tilts that use gravity to guide the crystals out.</p>
               </div>
               <div hidden>
-                <h2>Gravity <em>takes over.</em></h2>
-                <p>As the head tilts back, the canal tips with it. The loose crystals sink through the fluid toward the new low point.</p>
+                <div class="eyebrow">Inner ear <span>/</span> Posterior canal</div>
+                <h2>Inside <em>the canal.</em></h2>
+                <p>The blue tunnel is a fluid-filled loop in your inner ear called the posterior canal. The gold pieces are loose calcium crystals. As the head tips back, gravity pulls them through the fluid.</p>
               </div>
               <div hidden>
-                <h2>A change <em>in direction.</em></h2>
-                <p>The head turns toward the other side. The crystals travel farther around the curve, closer to the canal’s exit.</p>
+                <div class="eyebrow">Inner ear <span>/</span> Posterior canal</div>
+                <h2>Around <em>the bend.</em></h2>
+                <p>Turning the head the other way tilts the canal again. The loose crystals slide farther around the curve, toward the exit.</p>
               </div>
               <div hidden>
-                <h2>Out of <em>the canal.</em></h2>
-                <p>As the body rolls onto its side, the crystals pass through a short channel into the utricle, the chamber they came from.</p>
+                <div class="eyebrow">Inner ear <span>/</span> Canal exit</div>
+                <h2>Back where <em>they belong.</em></h2>
+                <p>Rolling onto one side helps the crystals move out of the canal and into the utricle, the small chamber they came from.</p>
               </div>
               <div hidden>
-                <h2>Back <em>upright.</em></h2>
-                <p>With the crystals out of the canal, head movements can feel steady again. That’s the goal of the Epley maneuver.</p>
+                <div class="eyebrow">The Epley maneuver <span>/</span> Left ear</div>
+                <h2>Why it <em>helps.</em></h2>
+                <p>Once the crystals are out, they no longer disturb the fluid in the canal when you move. That can ease the spinning.</p>
               </div>
             </div>
           </div>
@@ -169,9 +186,30 @@
             </div>
             <div class="ear-note">
               <span>Illustration only. Crystals enlarged.</span>
-              <a href="#tracking">How VertiBand helps <svg class="icon down" aria-hidden="true"><use href="#right"/></svg></a>
+              <a href="#benefits">How VertiBand helps <svg class="icon down" aria-hidden="true"><use href="#right"/></svg></a>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefits" aria-labelledby="benefits-title">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow">Why VertiBand</div>
+          <h2 id="benefits-title">“Have I turned<br><em>far enough?”</em></h2>
+          <button type="button" class="answer" data-cue="f-over-turn-right" aria-label="Play a sample spoken correction">
+            <span class="play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></span>
+            <span>“Too far left. Ease back to your right.”</span>
+          </button>
+        </div>
+        <div class="benefit-copy">
+          <h3>Feedback between visits</h3>
+          <p>If your therapist has taught you the Epley maneuver and says it’s safe to repeat at home, it can still be hard to judge a turn while lying back.</p>
+          <p>Our prototype is a portable headband that senses your head angle. Your iPhone tells you which way to adjust and how long to hold. You can keep your eyes closed.</p>
+          <h3>Small enough to pack</h3>
+          <p>The band fits in a travel bag, and the spoken cues work offline. Our goal is affordable guidance between visits, especially when a trip to the clinic means a long drive, time off work or a copay.</p>
+          <a class="link" href="#tracking">See how the band works <svg class="icon down" aria-hidden="true"><use href="#right"/></svg></a>
         </div>
       </div>
     </section>
@@ -182,7 +220,7 @@
           <h2 id="band-title" class="sr-only">How VertiBand works</h2>
           <div class="turn-steps">
             <div class="turn-step copy is-current">
-              <div class="eyebrow">01 &nbsp; A first for VertiBand</div>
+              <div class="eyebrow">01 &nbsp; Band setup</div>
               <h3>Calibrate with<br><em>a single nod.</em></h3>
               <p>As you nod, the iPhone learns how the sensor sits on your forehead. Once you’re still, the app sets the starting point for each turn.</p>
             </div>
@@ -365,14 +403,29 @@
         </div>
         <div class="questions">
           <details>
-            <summary>What is BPPV?</summary>
-            <p>Benign paroxysmal positional vertigo (BPPV) can make the room feel like it’s spinning for a few seconds when you roll over in bed or look up. It happens when tiny calcium crystals move into a part of the inner ear that senses motion.</p>
+            <summary>What does BPPV stand for?</summary>
+            <dl class="meaning">
+              <dt>Benign</dt><dd>BPPV itself isn’t life-threatening, though a dizzy spell can put you at risk of falling.</dd>
+              <dt>Paroxysmal</dt><dd>It comes on suddenly and usually lasts less than a minute.</dd>
+              <dt>Positional</dt><dd>Moving your head a certain way can trigger it.</dd>
+              <dt>Vertigo</dt><dd>You feel as if you or your surroundings are spinning.</dd>
+            </dl>
+            <p><a href="https://www.entnet.org/wp-content/uploads/files/uploads/PracticeManagement/Resources/_files/eng-bppv_faq.pdf">Read the patient guide to BPPV (PDF)</a></p>
           </details>
           <details>
             <summary>How does VertiBand help with the Epley maneuver?</summary>
             <p>The Epley maneuver uses gravity and a sequence of head and body positions to move displaced crystals out of an inner ear canal. This can relieve the spinning caused by certain forms of BPPV. A clinician can tell you whether it’s right for you and which side is affected. <a href="https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/home-epley-maneuver">Read the Johns Hopkins guide to the Epley maneuver.</a></p>
             <p>When you’re lying back and can’t see your phone, VertiBand tracks your head angle. The iPhone app tells you which way to adjust, counts down each hold and announces the next turn.</p>
             <p>The <a href="#device">inner ear animation</a> illustrates one possible crystal path from a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11922715/">published simulation</a>. The band can’t detect crystals.</p>
+          </details>
+          <details>
+            <summary>Who can help if the room starts spinning?</summary>
+            <p>See a healthcare professional for a diagnosis. Dizziness has many causes. A clinician can check for BPPV, identify the affected ear and decide whether the Epley maneuver is safe for you. A physical therapist who specializes in balance can teach you the movements.</p>
+            <p>If symptoms return, follow the plan you agreed on with your clinician. The band can’t tell whether a new episode is BPPV or whether you need another visit.</p>
+          </details>
+          <details>
+            <summary>Could VertiBand reduce the cost of care?</summary>
+            <p>We want to make feedback between appointments affordable. We haven’t set a price or measured savings. What you pay for physical therapy depends on the clinic, your coverage and the care you need.</p>
           </details>
           <details>
             <summary>Can VertiBand tell me which ear is affected?</summary>
