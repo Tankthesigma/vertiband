@@ -17,7 +17,7 @@ Open [the local preview](http://127.0.0.1:4574/). Rebuild after editing. Vercel 
 
 ## Site colors
 
-Tidal Blue is fixed across all three pages. Only the [iPhone walkthrough](https://www.vertiband.us/#app) uses light pink controls, text highlights and waveforms on plum. The app screenshots retain their original colors. Edit the site colors under `:root` and the walkthrough colors under `#app` in [tokens.css](tokens.css). The cobalt founder section opens with the question behind the project. Both portraits link to LinkedIn. The homepage labels the transmission test and simulated sequences. The clinician brief explains what remains untested.
+Tidal Blue is fixed across all three pages. Only the [iPhone walkthrough](https://www.vertiband.us/#app) uses a glacial blue background with cobalt controls and a blue waveform. The app screenshots retain their original colors. Edit the site colors under `:root` and the walkthrough colors under `#app` in [tokens.css](tokens.css). The cobalt founder section opens with the question behind the project. Both portraits link to LinkedIn. The homepage labels the transmission test and simulated sequences. The clinician brief explains what remains untested.
 
 ## Where to edit
 

@@ -2127,13 +2127,12 @@ input[type='range'] {
 
 /* A deck of four recordings, arranged in the order heard in a session. */
 #app {
-  /* Blush is confined to the audio walkthrough. */
-  --night: #301425;
-  --signal: #ffbcd4;
-  --ice: var(--signal);
-  --wave: #e06691;
+  --ink: var(--face);
+  --muted: #324f69;
+  --hair: #224b7145;
   overflow: clip;
-  background: var(--night);
+  color: var(--ink);
+  background: #bfdfee;
 }
 .app-stage {
   --cell: clamp(143px, min(18vw, 23.6svh), 326px);
@@ -2160,7 +2159,7 @@ input[type='range'] {
   font-size: clamp(10px, 0.85vw, 13px);
 }
 #app .eyebrow span {
-  color: #adbbcf;
+  color: var(--muted);
 }
 #app-title {
   font-size: clamp(48px, min(6vw, 8.2svh), 96px);
@@ -2174,8 +2173,8 @@ input[type='range'] {
   justify-content: center;
   padding: 13px 22px;
   border-radius: 40px;
-  color: #11151b;
-  background: var(--signal);
+  color: var(--on-key);
+  background: var(--key);
   letter-spacing: -0.025em;
   transition:
     background 0.25s,
@@ -2183,7 +2182,7 @@ input[type='range'] {
 }
 .play-tour:hover,
 .play-tour.running {
-  background: white;
+  background: var(--ink);
 }
 .play-tour:active {
   scale: 0.96;
@@ -2199,6 +2198,9 @@ input[type='range'] {
   -webkit-user-select: none;
 }
 .ribbon {
+  --wave: #2584bc;
+  --ice: var(--key);
+  opacity: 0.74;
   pointer-events: none;
   position: absolute;
   left: 50%;
@@ -2227,6 +2229,7 @@ input[type='range'] {
 }
 
 .phone {
+  color: white;
   position: relative;
   width: var(--cell);
   font-size: calc(var(--cell) / 28);
@@ -2250,7 +2253,7 @@ input[type='range'] {
     3px 0 #292b30,
     4px 0 #60646e,
     5px 0 #262931,
-    0 30px 65px #0009;
+    0 22px 36px -12px #22527655;
   cursor: zoom-in;
   transform: scale(0.885) rotateY(calc(var(--side) * -6deg));
   filter: brightness(0.86);
@@ -2264,8 +2267,8 @@ input[type='range'] {
   filter: none;
   transform: translateY(-1.5%);
   box-shadow:
-    0 0 0 1px var(--signal),
-    0 15px 55px #020617b8;
+    0 0 0 1px var(--key),
+    0 22px 40px -10px #1b456d6b;
 }
 @media (hover: hover) {
   .phone:hover {
@@ -2377,13 +2380,13 @@ input[type='range'] {
   bottom: -1px;
   height: 2px;
   width: 25%;
-  background: var(--ice);
+  background: var(--key);
   translate: calc(var(--index) * 100%) 0;
   transition: translate 0.38s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .cue-switch button {
   padding: 10px 0 14px;
-  color: #acb7c9;
+  color: var(--muted);
   font-size: clamp(16px, 1.35vw, 22px);
   font-weight: 530;
   letter-spacing: -0.025em;
@@ -2393,16 +2396,13 @@ input[type='range'] {
   counter-increment: moment;
   content: '0' counter(moment);
   font: 500 0.68em var(--mono);
-  color: #91a0be;
+  color: inherit;
   vertical-align: 0.15em;
   margin-right: 10px;
 }
 .cue-switch button:hover,
 .cue-switch [aria-pressed='true'] {
-  color: #fff;
-}
-.cue-switch [aria-pressed='true']::before {
-  color: var(--ice);
+  color: var(--key);
 }
 .samples,
 .sample {
@@ -2423,7 +2423,7 @@ input[type='range'] {
   visibility: hidden;
 }
 .sample p {
-  color: #c5cdda;
+  color: var(--muted);
   font-size: clamp(16px, min(1.55vw, 2.25svh), 23px);
   letter-spacing: -0.017em;
   line-height: 1.46;
@@ -2448,8 +2448,8 @@ input[type='range'] {
 .clip .icon {
   grid-row: span 2;
   align-self: start;
-  background: var(--signal);
-  color: #091224;
+  background: var(--key);
+  color: var(--on-key);
   width: clamp(45px, 4.2vw, 65px);
   height: clamp(45px, 4.2vw, 65px);
   padding: clamp(12px, 1.16vw, 18px);
@@ -2460,21 +2460,21 @@ input[type='range'] {
 }
 .clip:hover .icon,
 .clip.playing .icon {
-  background: white;
+  background: var(--ink);
 }
 .clip small {
   font: 500 13px var(--mono);
-  color: var(--ice);
+  color: var(--key);
 }
 .peaks {
   width: 100%;
   height: clamp(32px, 3vw, 54px);
   display: block;
-  background: linear-gradient(to right, white var(--played, 0%), var(--signal) var(--played, 0%));
+  background: var(--key);
   mask: var(--shape) center/100% 100%;
 }
 .clip.playing .peaks {
-  background: linear-gradient(to right, white var(--played), var(--wave) var(--played));
+  background: linear-gradient(to right, var(--key) var(--played), #6697b9 var(--played));
 }
 .screen-view {
   background: #0e131c;
