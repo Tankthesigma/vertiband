@@ -783,20 +783,58 @@ function setupAppPreview() {
       samples[i].hidden = !current;
       slots[i].classList.toggle('active', current);
       const phone = slots[i].querySelector('.phone');
-      const side = compact.matches && !current;
-      phone.tabIndex = side ? -1 : 0;
-      phone.setAttribute('aria-hidden', side);
+      phone.tabIndex = current ? 0 : -1;
+      phone.setAttribute('aria-label', (current ? 'Enlarge ' : 'Show ') + choices[i].textContent + ' screen');
+      phone.setAttribute('aria-haspopup', current ? 'dialog' : 'false');
     });
     if (viewer.open) updateViewer();
     drawSoon();
   }
+  // Use native vertical scrolling so links, momentum and reverse scrolling still work.
+  let travel = 0;
+  let scrollPhase = 0;
+  function layoutDeck() {
+    appStage.style.removeProperty('--fit');
+    const available = parseFloat(getComputedStyle(appStage).minHeight);
+    const excess = appStage.offsetHeight - available;
+    if (excess > 1) {
+      const fit = (deck.offsetHeight - excess - 3) / 2.2;
+      if (fit >= 110) appStage.style.setProperty('--fit', fit + 'px');
+    }
+    const pin = !reduced.matches && !widePhone.matches && appStage.offsetHeight <= available + 1;
+    section.classList.toggle('app-scroll', pin);
+    travel = pin ? section.offsetHeight - appStage.offsetHeight : 0;
+    if (visible) followDeck();
+    drawSoon();
+  }
+  function followDeck() {
+    if (!travel || viewer.open) return;
+    const distance = header.offsetHeight - section.getBoundingClientRect().top;
+    scrollPhase = clamp(distance / travel);
+    selector.style.setProperty('--through', scrollPhase);
+    const index = Math.min(choices.length - 1, Math.floor(scrollPhase * choices.length));
+    if (index === selected) return;
+    endTour();
+    if (section.contains(activeCue)) stopCue();
+    select(index);
+  }
+  function goToMoment(index) {
+    select(index);
+    if (!travel || viewer.open) return;
+    const start = section.getBoundingClientRect().top - header.offsetHeight;
+    // Align manual navigation with the middle of its stop without moving the pinned view.
+    window.scrollTo({
+      top: scrollY + start + (travel * (index + 0.5)) / choices.length,
+      behavior: 'instant',
+    });
+  }
   function choose(index) {
     endTour();
     stopCue();
-    select((index + choices.length) % choices.length);
+    goToMoment((index + choices.length) % choices.length);
   }
   function playMoment(i) {
-    select(i);
+    goToMoment(i);
     samples[i].querySelector('.clip').click();
   }
   tour.addEventListener('click', () => {
@@ -845,7 +883,11 @@ function setupAppPreview() {
     });
   });
   select(selected);
-  compact.addEventListener('change', () => select(selected));
+  layoutDeck();
+  document.fonts.ready.then(layoutDeck);
+  addEventListener('pageshow', layoutDeck);
+  addEventListener('resize', layoutDeck);
+  reduced.addEventListener('change', layoutDeck);
 
   // Leave vertical scrolling to the browser. A horizontal swipe selects a screen.
   let drag,
@@ -885,7 +927,7 @@ function setupAppPreview() {
   slots.forEach((slot, i) =>
     slot.querySelector('button').addEventListener('click', (e) => {
       if (e.detail && ignoreTap && compact.matches) return;
-      const side = compact.matches && selected !== i;
+      const side = selected !== i;
       choose(i);
       if (side) return;
       updateViewer();
@@ -923,10 +965,10 @@ function setupAppPreview() {
     const offset = reduced.matches
       ? 0
       : clamp((box.top + box.height / 2 - innerHeight / 2) / innerHeight, -1, 1);
-    const travel = Math.max(innerHeight * 0.46, innerHeight - header.offsetHeight - deck.offsetTop);
+    const entrance = innerHeight - header.offsetHeight - deck.offsetTop;
     const spread = reduced.matches
       ? 1
-      : ease(innerHeight - deck.getBoundingClientRect().top, travel * 0.16, travel * 0.95);
+      : ease(innerHeight - deck.getBoundingClientRect().top, entrance * 0.24, entrance * 0.96);
     appStage.style.setProperty('--spread', spread);
     if (!ctx) return;
     const ratio = Math.min(devicePixelRatio, 2);
@@ -941,7 +983,7 @@ function setupAppPreview() {
     const pos = progress * (peaks.length - 1);
     const left = Math.floor(pos);
     const level = reduced.matches ? 0 : mix(peaks[left] || 0, peaks[left + 1] || 0, pos - left) / 100;
-    const phase = offset * 3 + (reduced.matches ? 0 : progress * 5);
+    const phase = offset * 3 + (reduced.matches ? 0 : progress * 5 + scrollPhase * 4);
     ctx.lineWidth = ratio * 0.85;
     for (let i = 0; i <= 44; i++) {
       const t = i / 44;
@@ -964,7 +1006,8 @@ function setupAppPreview() {
   }
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    // Warm the other screens on arrival so changing cues doesn't reveal an empty phone.
+    if (visible) followDeck();
+    // Load all four screens before the deck opens.
     if (visible)
       screens.forEach((image) => {
         image.loading = 'eager';
@@ -975,9 +1018,14 @@ function setupAppPreview() {
     }
     drawSoon();
   }).observe(section);
-  addEventListener('scroll', drawSoon, { passive: true });
-  addEventListener('resize', drawSoon);
-  reduced.addEventListener('change', drawSoon);
+  addEventListener(
+    'scroll',
+    () => {
+      if (visible) followDeck();
+      drawSoon();
+    },
+    { passive: true },
+  );
   sound.addEventListener('playing', drawSoon);
   sound.addEventListener('pause', drawSoon);
 }
@@ -997,6 +1045,38 @@ for (let x = 0; x < 38; x++) {
 }
 plot.append(...paths);
 
+// Bring the question in at speaking pace, keeping its emphasis and natural line breaks.
+const question = document.getElementById('story-title');
+let beat = 0;
+for (const container of [question, question.querySelector('em')]) {
+  for (const node of [...container.childNodes]) {
+    if (node.nodeType !== Node.TEXT_NODE) continue;
+    const words = node.textContent.split(/(\s+)/).map((word) => {
+      if (!word.trim()) return word;
+      const span = document.createElement('span');
+      span.textContent = word;
+      span.style.setProperty('--beat', beat++);
+      return span;
+    });
+    node.replaceWith(...words);
+  }
+}
+
+// The divider carries the waveform of the actual spoken correction.
+const traceSource = document.querySelector('.clip[data-cue="f-over-turn-right"]');
+if (traceSource.dataset.levels) {
+  const signal = document.createElement('div');
+  signal.className = 'story-signal';
+  signal.setAttribute('aria-hidden', 'true');
+  for (const [i, level] of traceSource.dataset.levels.split(',').entries()) {
+    const bar = document.createElement('i');
+    bar.style.setProperty('--beat', i);
+    bar.style.height = Math.max(6, Number(level)) + '%';
+    signal.append(bar);
+  }
+  document.querySelector('.origin').before(signal);
+}
+
 const reveals = new IntersectionObserver(
   (entries, observer) => {
     for (const entry of entries) {
@@ -1008,5 +1088,5 @@ const reveals = new IntersectionObserver(
   { threshold: 0.08 },
 );
 document
-  .querySelectorAll('.matches,.measures,.portraits,.signoff,.questions')
+  .querySelectorAll('.matches,.measures,#story-title,.story-signal,.origin,.portraits,.signoff,.questions')
   .forEach((el) => reveals.observe(el));

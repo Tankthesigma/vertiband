@@ -2136,8 +2136,9 @@ input[type='range'] {
 }
 .app-stage {
   --cell: clamp(143px, min(18vw, 23.6svh), 326px);
-  --index: 1;
+  --index: 0;
   --spread: 1;
+  container-type: inline-size;
   position: relative;
   display: grid;
   isolation: isolate;
@@ -2145,6 +2146,16 @@ input[type='range'] {
   max-width: clamp(850px, 137svh, 1450px);
   align-content: center;
   padding-block: clamp(30px, 4svh, 80px);
+}
+/* The extra distance gives each screen a full stop in the native scroll. */
+.app-scroll::after {
+  content: '';
+  display: block;
+  height: 320svh;
+}
+.app-scroll .app-stage {
+  position: sticky;
+  top: var(--bar);
 }
 .app-intro {
   display: flex;
@@ -2190,7 +2201,8 @@ input[type='range'] {
 .handset {
   margin-block: clamp(28px, 4svh, 62px) 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  --size: var(--fit, calc(var(--cell) * 0.94));
+  height: calc(var(--size) * 2.2);
   touch-action: pan-y pinch-zoom;
   position: relative;
   align-items: center;
@@ -2211,29 +2223,37 @@ input[type='range'] {
   z-index: -1;
 }
 .slot {
-  --side: calc(var(--slot) - 1.5);
-  --tilt: calc(var(--side) * (10deg - 7deg * var(--spread)));
-  position: relative;
-  display: grid;
-  place-items: center;
+  --distance: calc(var(--slot) - var(--index));
+  --anchor: calc((var(--index) - 1.5) * 11cqw);
+  --spacing: 21cqw;
+  --tilt: calc(var(--distance) * (9deg - 6deg * var(--spread)));
+  position: absolute;
+  left: 50%;
+  width: var(--size);
   perspective: 1050px;
-  transform: translateX(calc(var(--side) * -94% * (1 - var(--spread)))) rotate(var(--tilt));
-  transition: transform 0.24s ease-out;
+  transform:
+    translateX(calc(-50% + (var(--anchor) + var(--distance) * var(--spacing)) * var(--spread) + var(--swipe, 0px)))
+    rotate(var(--tilt));
+  transition: transform 0.64s cubic-bezier(0.22, 0.76, 0.2, 1);
 }
 .slot.active {
   z-index: 3;
-  --tilt: 0deg;
 }
-.slot:not(.active):is(:nth-child(3), :nth-child(4)) {
-  z-index: 1;
+.swiping .slot {
+  transition: none;
+}
+.slot:not(.active) .phone {
+  transform: scale(0.79) rotateY(calc(var(--distance) * -11deg));
+  filter: brightness(0.84);
+  cursor: pointer;
 }
 
 .phone {
   color: white;
   position: relative;
-  width: var(--cell);
-  font-size: calc(var(--cell) / 28);
-  aspect-ratio: 1/2.055;
+  width: var(--size);
+  font-size: calc(var(--size) / 28);
+  aspect-ratio: 1/2.2;
   padding: 1em;
   border-radius: 17% / 8.27%;
   background: linear-gradient(
@@ -2255,8 +2275,6 @@ input[type='range'] {
     5px 0 #262931,
     0 22px 36px -12px #22527655;
   cursor: zoom-in;
-  transform: scale(0.885) rotateY(calc(var(--side) * -6deg));
-  filter: brightness(0.86);
   transition:
     transform 0.57s cubic-bezier(0.2, 0.8, 0.2, 1),
     filter 0.45s,
@@ -2271,9 +2289,9 @@ input[type='range'] {
     0 22px 40px -10px #1b456d6b;
 }
 @media (hover: hover) {
-  .phone:hover {
+  .slot:not(.active) .phone:hover {
     filter: none;
-    transform: scale(0.97) translateY(-2%);
+    transform: scale(0.85) translateY(-2%);
   }
   .active .phone:hover {
     transform: translateY(-2.5%) scale(1.02);
@@ -2308,7 +2326,7 @@ input[type='range'] {
   overflow: hidden;
   height: 100%;
   border-radius: 14.7% / 7.06%;
-  background: #101925;
+  background: var(--studio);
 }
 .island {
   position: absolute;
@@ -2352,7 +2370,7 @@ input[type='range'] {
   bottom: 1.9em;
   padding: 1em;
   border-radius: 50%;
-  background: #09121fda;
+  background: #09121fed;
   border: 1px solid #accaff5e;
   opacity: 0;
   transition: opacity 0.25s;
@@ -2373,6 +2391,19 @@ input[type='range'] {
   margin-block: clamp(7px, 1.3svh, 22px) clamp(18px, 2.5svh, 40px);
   border-bottom: 1px solid var(--hair);
   counter-reset: moment;
+}
+.app-scroll .cue-switch::before {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: calc(var(--through, 0) * 100%);
+  translate: -50% 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--key);
+  box-shadow: 0 0 0 3px #bfdfee;
+  z-index: 1;
 }
 .cue-switch::after {
   content: '';
@@ -2571,32 +2602,15 @@ html:has(.screen-view[open]) {
     line-height: 1.12;
   }
   .handset {
-    display: block;
     margin-block: clamp(22px, 3.4svh, 40px) 2px;
-    height: calc(var(--cell) * 2.055);
   }
   .ribbon {
     width: 150%;
   }
   .slot {
-    --distance: calc(var(--slot) - var(--index));
+    --anchor: 0px;
+    --spacing: 103%;
     --tilt: calc(var(--distance) * (12deg - var(--spread) * 7deg));
-    position: absolute;
-    left: 50%;
-    width: var(--cell);
-    transform: translateX(
-        calc(-50% + var(--distance) * (10% + 88% * var(--spread)) + var(--swipe, 0px))
-      )
-      rotate(var(--tilt));
-    transition: transform 0.5s cubic-bezier(0.22, 0.76, 0.2, 1);
-  }
-  .swiping .slot {
-    transition: none;
-  }
-  .slot:not(.active) .phone {
-    transform: scale(0.83) rotateY(calc(var(--distance) * -15deg));
-    filter: brightness(0.73);
-    cursor: pointer;
   }
   .cue-switch {
     margin: 2px 0 16px;
@@ -2641,7 +2655,7 @@ html:has(.screen-view[open]) {
 @media (max-width: 740px) and (max-height: 740px) {
   .app-stage {
     --cell: clamp(120px, 18.7svh, 139px);
-    padding-block: 20px;
+    padding-block: 12px;
   }
   .handset {
     margin-top: 19px;
@@ -2755,6 +2769,22 @@ body:not(.sub) .header:after {
 .story h2 em {
   color: var(--signal);
 }
+.story-signal {
+  position: relative;
+  top: clamp(40px, 4.5vw, 80px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(1px, 0.18vw, 3px);
+  height: clamp(22px, 2.75vw, 44px);
+  margin-bottom: clamp(-44px, -2.75vw, -22px);
+  transform: translateY(-50%);
+}
+.story-signal i {
+  flex: 0 0 clamp(1.5px, 0.16vw, 3px);
+  border-radius: 2px;
+  background: var(--footer-ink);
+}
 .origin {
   margin-top: clamp(40px, 4.5vw, 80px);
   padding-top: clamp(32px, 3.3vw, 64px);
@@ -2854,6 +2884,9 @@ body:not(.sub) .header:after {
     line-height: 1.04;
     letter-spacing: -0.056em;
     text-wrap: pretty;
+  }
+  .story-signal {
+    top: 30px;
   }
   .origin {
     grid-template-columns: 1fr;
@@ -2961,13 +2994,35 @@ footer .signoff {
   .matches.in-view path {
     animation: sample-in 0.42s calc(var(--column) * 17ms) both;
   }
-  .measures.in-view div,
-  .questions.in-view details,
+  .story h2 span {
+    display: inline-block;
+  }
+  .story h2.in-view span {
+    animation: ask 0.72s calc(var(--beat) * 48ms) cubic-bezier(0.18, 0.78, 0.24, 1) both;
+  }
+  .story-signal.in-view i {
+    animation: speak 0.67s calc(var(--beat) * 11ms) both;
+  }
   .portraits.in-view figure {
+    --shut: inset(0 0 0 100%);
+    animation: uncover 0.95s cubic-bezier(0.19, 0.85, 0.22, 1) both;
+  }
+  .portraits.in-view figure + figure {
+    --shut: inset(0 100% 0 0);
+    animation-delay: 0.14s;
+  }
+  .portraits.in-view img {
+    animation: portrait-in 1.3s cubic-bezier(0.2, 0.72, 0.22, 1) both;
+  }
+  .portraits.in-view figure:focus-within {
+    animation: none;
+  }
+  .origin.in-view > div:first-child,
+  .measures.in-view div,
+  .questions.in-view details {
     animation: settle 0.65s cubic-bezier(0.18, 0.73, 0.25, 1) both;
   }
   .measures.in-view div:nth-child(2),
-  .portraits.in-view figure + figure,
   .questions.in-view details:nth-child(2) {
     animation-delay: 0.1s;
   }
@@ -2981,6 +3036,25 @@ footer .signoff {
   .signoff.in-view span {
     animation: word-rise 0.9s cubic-bezier(0.16, 0.78, 0.22, 1) both;
   }
+}
+@keyframes ask {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em) rotate(3deg);
+  }
+}
+@keyframes speak {
+  from { transform: scaleY(0); }
+  44% { transform: scaleY(1.55); background: white; }
+  to { transform: scaleY(1); }
+}
+@keyframes uncover {
+  from { clip-path: var(--shut); }
+  to { clip-path: inset(0); }
+}
+@keyframes portrait-in {
+  from { transform: scale(1.16); }
+  to { transform: scale(1); }
 }
 @keyframes sample-in {
   from {

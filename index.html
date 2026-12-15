@@ -205,7 +205,7 @@
             <button class="phone" aria-label="Enlarge the review screen" aria-haspopup="dialog">
               <span class="glass">
                 <span class="island"></span>
-                <img src="assets/current/app/review.webp" width="390" height="1031" loading="lazy" alt="A simulated score of 94 out of 100, with alignment, stillness and continuity details.">
+                <img src="assets/current/app/review.webp" width="390" height="1042" loading="lazy" alt="A simulated movement score of 94 out of 100. The review notes the first turn went too far left.">
               </span>
               <svg class="icon enlarge" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
             </button>
@@ -213,17 +213,17 @@
         </div>
         <div class="moments">
           <div class="cue-switch" role="group" aria-label="Choose a moment from a simulated session">
-            <button aria-pressed="false">Setup</button>
-            <button aria-pressed="true">Turn</button>
+            <button aria-pressed="true">Setup</button>
+            <button aria-pressed="false">Turn</button>
             <button aria-pressed="false">Hold</button>
             <button aria-pressed="false">Review</button>
           </div>
           <div class="samples" aria-live="polite" aria-atomic="true">
-            <div class="sample" hidden>
+            <div class="sample">
               <p>The app uses a small nod to learn how the band sits on your head. A voice guides the setup.</p>
               <button class="clip" data-cue="cal-tip"><span>“Slowly lower your chin. I’ll tell you when to stop.”</span></button>
             </div>
-            <div class="sample">
+            <div class="sample" hidden>
               <p>This turn went 15° too far. The app tells you which way to adjust, even with your eyes closed.</p>
               <button class="clip" data-cue="f-over-turn-right"><span>“Too far left. Ease back to your right.”</span></button>
             </div>
@@ -232,7 +232,7 @@
               <button class="clip" data-cue="b-15"><span>“Halfway. Fifteen seconds left.”</span></button>
             </div>
             <div class="sample" hidden>
-              <p>The review shows how closely the band matched each position and how steady it stayed.</p>
+              <p>The review flags the first turn that went too far left and shows how steady each hold was.</p>
               <button class="clip" data-cue="result-limit"><span>“This score measures band movement only. It can’t tell whether your symptoms improved.”</span></button>
             </div>
           </div>
