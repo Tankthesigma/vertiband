@@ -1105,7 +1105,8 @@ footer a:hover {
     bottom: 13%;
   }
   .film-controls {
-    bottom: 4px;
+    /* The hero can be taller than the visible area on short phones. */
+    bottom: max(8px, calc(100% - 100svh + 8px));
   }
 }
 .detail,

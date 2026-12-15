@@ -137,7 +137,8 @@ for (const button of document.querySelectorAll('[data-cue]')) {
 // One camera path drives native scrolling, the short film, and the interactive viewer.
 const hero = document.querySelector('.hero');
 const sequence = document.querySelector('.sequence');
-const canvas = document.querySelector('.stage');
+const instrument = document.querySelector('.instrument');
+const canvas = instrument.querySelector('.stage');
 const band = document.querySelector('.band');
 const title = document.querySelector('#title');
 const detail = document.querySelector('.detail');
@@ -248,8 +249,8 @@ function setupStudio() {
   hero.classList.toggle('has-gl', !!render);
 }
 function measure() {
-  const width = canvas.clientWidth,
-    height = canvas.clientHeight;
+  const width = instrument.clientWidth,
+    height = instrument.clientHeight;
   const mobile = compact.matches && !widePhone.matches;
   const w = mobile ? Math.min(width * 0.925, height * 0.71) : Math.min(width * 0.625, height * 0.953);
   const h = mobile ? Math.min(height * 0.344, width * 0.705) : Math.min(height * 0.517, width * 0.434);
@@ -491,7 +492,7 @@ document.querySelector('.rotate').addEventListener('keydown', (e) => {
 for (const button of document.querySelectorAll('[data-move]')) {
   button.addEventListener('click', () => nudge(45 * Number(button.dataset.move)));
 }
-for (const el of [document.querySelector('.instrument'), dial.parentElement]) {
+for (const el of [instrument, dial.parentElement]) {
   el.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 || !e.isPrimary || playing || progress > 0.13) return;
     opening = 0;
@@ -556,6 +557,14 @@ canvas.addEventListener('webglcontextrestored', () => {
 setupStudio();
 resizeStudio();
 if (interactive && !location.hash && scrollY === 0) opening = performance.now();
+// WebKit can report the canvas's intrinsic 300 × 150 size before styles settle.
+// Observe the CSS box independently of the drawing buffer and window resize events.
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    measure();
+    invalidate();
+  }).observe(instrument);
+}
 addEventListener('resize', resizeStudio);
 reduced.addEventListener('change', resizeStudio);
 addEventListener('scroll', scrollScene, { passive: true });
