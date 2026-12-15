@@ -3228,200 +3228,106 @@ body:not(.sub) .header::after {
   }
 }
 
-/* Epley illustration. The ear is enlarged in a canal-relative view. */
+/* The scene extends to the edges. The field reserves the camera's focal area. */
 .anatomy {
-  color: var(--face);
   overflow: clip;
-  background:
-    radial-gradient(ellipse 41% 54% at 21% 50%, #f8fdff, transparent),
-    radial-gradient(ellipse 45% 51% at 76% 54%, #f9fdff, transparent),
-    #daedf8;
+  background: var(--studio);
 }
 .anatomy.pinned::after {
   content: '';
   display: block;
-  height: 362svh;
+  height: 440svh;
 }
 .anatomy.pinned .anatomy-stage {
   position: sticky;
   top: var(--bar);
 }
+.anatomy-stage {
+  position: relative;
+  isolation: isolate;
+  --accent: var(--action);
+  --detail: #354d69;
+  --rule: #1b47723d;
+  color: var(--face);
+  background: radial-gradient(ellipse 58% 82% at 67% 28%, #f6fdff, #c3e4f4 75%, transparent), #e5f3fa;
+}
+.anatomy-stage.inside {
+  --accent: #9eeaff;
+  --detail: #d3e6ff;
+  --rule: #b6dcff57;
+  color: white;
+}
+.ear-scene, .ear-scene::before {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ear-scene { z-index: -1 }
+.ear-scene::before {
+  content: '';
+  background: radial-gradient(ellipse 65% 92% at 73% 40%, #055d96, #0a3267 45%, #041939 86%, #031531);
+  opacity: var(--depth,0);
+}
+.ear-scene canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
 .anatomy-content {
   min-height: calc(100svh - var(--bar));
   display: grid;
-  align-content: center;
-  max-width: min(1330px, 143svh);
-  padding-block: clamp(13px, 2.45svh, 50px);
+  grid-template-columns: 40% 60%;
+  grid-template-rows: 1fr auto;
+  padding-block: 2.5svh 3.5svh;
+  max-width: 1430px;
+}
+.ear-text {
+  align-self: center;
+  padding-bottom: 5svh;
 }
 .anatomy .eyebrow {
-  margin-bottom: 1.7svh;
+  margin-bottom: clamp(14px, 3svh, 40px);
 }
-.anatomy .eyebrow span {
-  opacity: .44;
+.anatomy .eyebrow::before {
+  background: var(--accent);
 }
+.anatomy .eyebrow span { opacity: .55 }
 .ear-copy {
   display: grid;
 }
-.ear-copy > div,
-.ear-copy > div[hidden] {
+.ear-copy > div, .ear-copy > div[hidden] {
   grid-area: 1 / 1;
-  display: grid !important;
-  grid-template-columns: 1.08fr 1fr;
-  gap: 4%;
-  align-items: center;
+  display: block !important;
 }
-.ear-copy > div[hidden] {
-  visibility: hidden;
-}
-.ear-copy > div:not([hidden]) {
-  animation: app-screen .4s ease-out;
-}
+.ear-copy > div[hidden] { visibility: hidden }
+.ear-copy > div:not([hidden]) { animation: app-screen .32s ease-out }
 .ear-copy h2 {
-  font-size: clamp(36px, min(5.3vw, 7.4svh), 90px);
-  line-height: .99;
+  font-size: clamp(42px, min(5.4vw, 9.4svh), 99px);
+  line-height: .98;
 }
-.ear-copy h2 em {
-  display: block;
-}
+.ear-copy em { display: block; color: var(--accent) }
 .ear-copy p {
-  max-width: 47ch;
-  font-size: clamp(16px, min(1.6vw, 2.32svh), 24px);
-  letter-spacing: -.021em;
-  line-height: 1.42;
-  color: #2a4867;
+  margin-top: clamp(14px, 3svh, 40px);
+  max-width: 36ch;
+  font-size: clamp(16px, min(1.56vw, 2.6svh), 25px);
+  letter-spacing: -.024em;
+  line-height: 1.48;
+  color: var(--detail);
 }
-.ear-scene {
-  --diameter: var(--room, min(42vw, 51svh, 620px));
-  height: var(--diameter);
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  position: relative;
-  margin-block: 1.8svh 1svh;
-}
-.ear-head,
-.lens {
-  position: relative;
-  width: var(--diameter);
-  aspect-ratio: 1;
-  flex: none;
-}
-.ear-head canvas,
-.ear-leader,
-.labyrinth,
-.labyrinth svg,
-.labyrinth img {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-}
-.ear-leader {
-  overflow: visible;
-  pointer-events: none;
-}
-.ear-leader path {
-  stroke: #2255b1;
-  stroke-width: 1.25;
-  stroke-dasharray: 3 4;
-  fill: none;
-}
-.ear-leader circle {
-  fill: var(--action);
-}
-.ear-beacon {
-  position: absolute;
-  width: 18%;
-  aspect-ratio: 1;
-  translate: -50% -50%;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid #ffffffda;
-  box-shadow: 0 0 0 1px #1d62c746, 0 0 24px #fff8;
-  background: url(assets/current/epley/ear.webp) center / contain no-repeat, #1843a2cd;
-}
-.ear-beacon::before {
-  content: '';
-  position: absolute;
-  left: var(--crystal-x);
-  top: var(--crystal-y);
-  translate: -50% -50%;
-  width: 17%;
-  aspect-ratio: 1;
-  background: #ffbd42;
-  border: 1px solid white;
-  border-radius: 50%;
-  box-shadow: 0 0 9px #fdbf5a;
-}
-.lens {
-  background: radial-gradient(circle at 38% 34%, #fff, #f4fbff 39%, #d0e9fc 78%, #a0c9f2);
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px #6896cc55, inset 1px 2px 5px #fff, 0 14px 45px -20px #16438c42;
-}
-.lens::before {
-  content: '';
-  position: absolute;
-  inset: -2%;
-  border-radius: inherit;
-  border: 1px solid #6299cb50;
-}
-.labyrinth img {
-  filter: drop-shadow(0 8px 6px #11427517);
-}
-.crystal-path {
-  fill: none;
-  stroke: #e9fbff88;
-  stroke-width: 2.5;
-  stroke-dasharray: 4 7;
-}
-.tracker {
-  fill: none;
-  stroke: white;
-  stroke-width: 2;
-  filter: drop-shadow(0 0 3px #114275);
-}
-.ear-key {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(14px, 2vw, 38px);
-  font-weight: 500;
-  font-size: clamp(13px, 1vw, 17px);
-  margin-block: 1svh 1svh;
-}
-.ear-key span {
-  display: flex;
-  align-items: center;
-  gap: .5em;
-}
-.ear-key span::before {
-  content: '';
-  width: .83em;
-  height: .83em;
-  border-radius: 50%;
-  background: #ffbf41;
-  box-shadow: inset 0 0 0 1px #ab620e91;
-}
-.ear-key span:nth-child(2)::before {
-  background: #4288d1;
-  box-shadow: none;
-}
-.ear-key span:nth-child(3)::before {
-  background: #b1ebf5;
-  box-shadow: inset 0 0 0 1px #1588a9;
-}
+.ear-controls { grid-column: 1 / -1 }
+.ear-controls :focus-visible { outline-color: var(--accent) }
 .ear-steps {
   position: relative;
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   counter-reset: phase;
-  border-bottom: 1px solid #1b47723d;
+  border-bottom: 1px solid var(--rule);
 }
 .ear-steps button {
   min-height: 44px;
-  padding: 1.25svh 0;
-  color: #3a536d;
+  padding: 1.45svh 0;
+  color: var(--detail);
   font-weight: 540;
   font-size: clamp(15px, 1.36vw, 22px);
   letter-spacing: -.025em;
@@ -3433,16 +3339,14 @@ body:not(.sub) .header::after {
   vertical-align: .12em;
   margin-right: .58em;
 }
-.ear-steps button:is([aria-current], :hover) {
-  color: var(--action);
-}
+.ear-steps button:is([aria-current], :hover) { color: var(--accent) }
 .ear-steps::after {
   content: '';
   position: absolute;
   bottom: -1px;
   height: 3px;
   width: calc(100% / 6);
-  background: var(--action);
+  background: var(--accent);
   transform: translateX(calc(var(--phase, 0) * 100%));
 }
 .ear-note {
@@ -3451,7 +3355,7 @@ body:not(.sub) .header::after {
   justify-content: space-between;
   gap: .8em;
   font-size: clamp(13px, 1.04vw, 16px);
-  color: #395875;
+  color: var(--detail);
   margin-top: 2svh;
 }
 .ear-note a {
@@ -3459,75 +3363,45 @@ body:not(.sub) .header::after {
   gap: .45em;
   align-items: center;
   font-weight: 530;
-  color: var(--action);
+  color: var(--accent);
   text-decoration: none;
 }
-.ear-note a:hover {
-  text-decoration: underline;
+.ear-note a:hover { text-decoration: underline }
+@media (max-width: 970px) {
+  .anatomy .eyebrow { font-size: 10px; gap: 6px }
 }
-@media (max-width: 740px) {
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
   .anatomy-content {
-    width: min(89%, 590px);
-    padding-block: 2.1svh;
+    grid-template-columns: 100%;
+    grid-template-rows: auto minmax(200px,1fr) auto;
+    width: min(89%, 660px);
+    padding-block: 3svh 2.5svh;
   }
+  .ear-text { padding: 0 }
   .anatomy .eyebrow {
     letter-spacing: .04em;
     font-size: clamp(9px, 2.5vw, 12px);
     gap: 7px;
+    margin-bottom: 1.8svh;
   }
-  .ear-copy > div,
-  .ear-copy > div[hidden] {
-    grid-template-columns: 1fr;
-    align-content: start;
-    gap: 1.65svh;
-  }
-  .ear-copy h2 {
-    font-size: clamp(30px, min(10vw, 5.6svh), 55px);
-  }
+  .ear-copy h2 { font-size: clamp(30px, min(11.5vw, 5.8svh), 65px) }
   .ear-copy p {
-    font-size: clamp(14px, min(4.14vw, 2.1svh), 18px);
+    margin-top: 1.6svh;
+    max-width: 46ch;
+    font-size: clamp(14px, min(4.14vw, 2.1svh), 21px);
     line-height: 1.36;
-  }
-  .ear-scene {
-    height: var(--room, min(41svh, 89vw));
-    margin-block: 1.5svh;
-  }
-  .ear-head,
-  .lens {
-    position: absolute;
-  }
-  .ear-head {
-    width: min(60%, 29svh);
-    left: -6%;
-    top: -1%;
-  }
-  .lens {
-    width: min(64%, 30svh);
-    bottom: 0;
-    right: -2%;
   }
   .ear-steps button {
     font-size: clamp(12px, 3.46vw, 17px);
     padding: 0;
   }
-  .ear-steps button::before {
-    display: none;
-  }
-  .ear-key {
-    font-size: clamp(11px, 3.05vw, 14px);
-    gap: 3.6vw;
-    margin-block: 1.1svh;
-  }
+  .ear-steps button::before { display: none }
   .ear-note {
     font-size: clamp(11px, 3.05vw, 14px);
     line-height: 1.3;
   }
-  .ear-note span {
-    max-width: 15ch;
-  }
+  .ear-note span { max-width: 15ch }
 }
-@media (max-height: 540px) {
-  .ear-scene {
-    height: max(230px, 41svh);
-  }
+@media (prefers-reduced-motion: reduce) {
+  .ear-copy > div:not([hidden]) { animation: none }
 }

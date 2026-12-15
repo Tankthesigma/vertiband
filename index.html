@@ -122,81 +122,53 @@
 
     <section id="device" class="anatomy" aria-labelledby="epley-title">
       <div class="anatomy-stage">
+        <div class="ear-scene" aria-hidden="true">
+          <canvas></canvas>
+        </div>
         <div class="wrap anatomy-content">
-          <div class="eyebrow" id="epley-title">The Epley maneuver <span>/</span> Left ear example</div>
-          <div class="ear-copy" aria-live="polite" aria-atomic="true">
-            <div>
-              <h2>Why the room <em>spins.</em></h2>
-              <p>In one form of BPPV, tiny crystals drift into the posterior canal of the inner ear. When they shift, you can feel as if the room is spinning.</p>
-            </div>
-            <div hidden>
-              <h2>The first <em>turn.</em></h2>
-              <p>The Epley maneuver uses gravity to move the crystals out of the canal. The first head turn lines up the affected canal for the next movement.</p>
-            </div>
-            <div hidden>
-              <h2>Gravity <em>takes over.</em></h2>
-              <p>As the head tilts back, the canal tips with it. The loose crystals sink through the fluid toward the new low point.</p>
-            </div>
-            <div hidden>
-              <h2>A change <em>in direction.</em></h2>
-              <p>The head turns toward the other side. The crystals travel farther around the curve, closer to the canal’s exit.</p>
-            </div>
-            <div hidden>
-              <h2>Out of <em>the canal.</em></h2>
-              <p>As the body rolls onto its side, the nose points down. In this example, the crystals pass through a short channel into the utricle.</p>
-            </div>
-            <div hidden>
-              <h2>Back <em>upright.</em></h2>
-              <p>The crystals settle in the utricle, the part of the inner ear they came from. Once they’re out of the canal, the spinning can ease.</p>
-            </div>
-          </div>
-          <div class="ear-scene" aria-hidden="true">
-            <div class="ear-head">
-              <canvas width="512" height="512"></canvas>
-              <div class="ear-beacon"></div>
-            </div>
-            <svg class="ear-leader"><path/><circle r="3"/></svg>
-            <div class="lens">
-              <div class="labyrinth">
-                <img src="assets/current/epley/ear.webp" alt="" width="1000" height="1000" loading="lazy">
-                <svg viewBox="0 0 600 600">
-                  <defs>
-                    <radialGradient id="halo">
-                      <stop stop-color="#fffaad" stop-opacity=".95"/>
-                      <stop offset=".48" stop-color="#ffb237" stop-opacity=".48"/>
-                      <stop offset="1" stop-color="#ffb237" stop-opacity="0"/>
-                    </radialGradient>
-                    <g id="grain">
-                      <path fill="#eda120" stroke="#985608" stroke-width="1.2" d="M-8 -3 -3 -8 5 -6 8 1 4 8 -5 7 -9 2Z"/>
-                      <path fill="#fff8cf" d="M-8 -3 -3 -8 5 -6 0 0Z"/>
-                      <path fill="#ffdc58" d="M0 0 5 -6 8 1 4 8Z"/>
-                      <path fill="#ffc034" d="M-9 2 -8 -3 0 0 -5 7Z"/>
-                    </g>
-                  </defs>
-                  <circle cx="216" cy="310" r="48" fill="#92e6f1" fill-opacity=".68" stroke="#117796" stroke-width="2"/>
-                  <path class="crystal-path" d="M345 425 A137 137 0 1 0 274 192 C251 218 274 258 232 289 Q212 300 221 326"/>
-                  <g class="otoconia">
-                    <circle fill="url(#halo)" r="52"/>
-                    <circle class="tracker" r="35"/>
-                  </g>
-                </svg>
+          <div class="ear-text">
+            <div class="eyebrow" id="epley-title">The Epley maneuver <span>/</span> Left ear example</div>
+            <div class="ear-copy" aria-live="polite" aria-atomic="true">
+              <div>
+                <h2>Why the room <em>spins.</em></h2>
+                <p>In one form of positional vertigo (BPPV), tiny crystals slip into a canal in the inner ear. When they move, the room can seem to spin.</p>
+              </div>
+              <div hidden>
+                <h2>The first <em>turn.</em></h2>
+                <p>The gold flecks are loose crystals in the posterior canal. The first turn lines up the canal so gravity can help move them out.</p>
+              </div>
+              <div hidden>
+                <h2>Gravity <em>takes over.</em></h2>
+                <p>As the head tilts back, the canal tips with it. The loose crystals sink through the fluid toward the new low point.</p>
+              </div>
+              <div hidden>
+                <h2>A change <em>in direction.</em></h2>
+                <p>The head turns toward the other side. The crystals travel farther around the curve, closer to the canal’s exit.</p>
+              </div>
+              <div hidden>
+                <h2>Out of <em>the canal.</em></h2>
+                <p>As the body rolls onto its side, the crystals pass through a short channel into the utricle, the chamber they came from.</p>
+              </div>
+              <div hidden>
+                <h2>Back <em>upright.</em></h2>
+                <p>With the crystals out of the canal, head movements can feel steady again. That’s the goal of the Epley maneuver.</p>
               </div>
             </div>
           </div>
-          <div class="ear-key">
-            <span>Crystals</span><span>Posterior canal</span><span>Utricle</span>
-          </div>
-          <div class="ear-steps" role="group" aria-label="Explore the Epley illustration">
-            <button aria-current="step">BPPV</button>
-            <button>Turn</button>
-            <button>Recline</button>
-            <button>Rotate</button>
-            <button>Roll</button>
-            <button>Sit up</button>
-          </div>
-          <div class="ear-note">
-            <span>Illustration only. Crystals enlarged.</span>
-            <a href="#tracking">How VertiBand helps <svg class="icon down" aria-hidden="true"><use href="#right"/></svg></a>
+          <div class="ear-field" aria-hidden="true"></div>
+          <div class="ear-controls">
+            <div class="ear-steps" role="group" aria-label="Explore the Epley illustration">
+              <button aria-current="step">BPPV</button>
+              <button>Turn</button>
+              <button>Recline</button>
+              <button>Rotate</button>
+              <button>Roll</button>
+              <button>Sit up</button>
+            </div>
+            <div class="ear-note">
+              <span>Illustration only. Crystals enlarged.</span>
+              <a href="#tracking">How VertiBand helps <svg class="icon down" aria-hidden="true"><use href="#right"/></svg></a>
+            </div>
           </div>
         </div>
       </div>
