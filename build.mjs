@@ -10,6 +10,7 @@ for (const file of [
   'live-gyro.html',
   'tokens.css',
   'site.js',
+  'epley.js',
   'studio.js',
   'motion.js',
   'assets/current',

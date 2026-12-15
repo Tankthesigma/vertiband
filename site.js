@@ -21,7 +21,8 @@ function trackPage() {
         scrollY > innerHeight * 0.25 &&
         document.getElementById('device').getBoundingClientRect().top > innerHeight * 0.35
       );
-    return rect.top <= innerHeight * 0.35 && rect.bottom > innerHeight * 0.35;
+    const end = section.id === 'device' ? section.nextElementSibling.getBoundingClientRect().bottom : rect.bottom;
+    return rect.top <= innerHeight * 0.35 && end > innerHeight * 0.35;
   });
   links.forEach((link, i) => {
     if (i === active) link.setAttribute('aria-current', 'location');
@@ -610,7 +611,7 @@ function showHead(angle) {
   }
 }
 
-const device = document.getElementById('device');
+const device = document.getElementById('tracking');
 const turnStage = device.querySelector('.split');
 const explanations = [...device.querySelectorAll('.turn-step')];
 const turnTrack = device.querySelector('.turn-track');

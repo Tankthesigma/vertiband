@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="tokens.css">
   <script defer src="studio.js"></script>
   <script defer src="site.js"></script>
+  <script defer src="epley.js"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -119,35 +120,111 @@
       <div id="redesign" aria-hidden="true"></div>
     </section>
 
-    <section class="section product" id="device" aria-labelledby="band-title">
+    <section id="device" class="anatomy" aria-labelledby="epley-title">
+      <div class="anatomy-stage">
+        <div class="wrap anatomy-content">
+          <div class="eyebrow" id="epley-title">The Epley maneuver <span>/</span> Left ear example</div>
+          <div class="ear-copy" aria-live="polite" aria-atomic="true">
+            <div>
+              <h2>Why the room <em>spins.</em></h2>
+              <p>In one form of BPPV, tiny crystals drift into the posterior canal of the inner ear. When they shift, you can feel as if the room is spinning.</p>
+            </div>
+            <div hidden>
+              <h2>The first <em>turn.</em></h2>
+              <p>The Epley maneuver uses gravity to move the crystals out of the canal. The first head turn lines up the affected canal for the next movement.</p>
+            </div>
+            <div hidden>
+              <h2>Gravity <em>takes over.</em></h2>
+              <p>As the head tilts back, the canal tips with it. The loose crystals sink through the fluid toward the new low point.</p>
+            </div>
+            <div hidden>
+              <h2>A change <em>in direction.</em></h2>
+              <p>The head turns toward the other side. The crystals travel farther around the curve, closer to the canal’s exit.</p>
+            </div>
+            <div hidden>
+              <h2>Out of <em>the canal.</em></h2>
+              <p>As the body rolls onto its side, the nose points down. In this example, the crystals pass through a short channel into the utricle.</p>
+            </div>
+            <div hidden>
+              <h2>Back <em>upright.</em></h2>
+              <p>The crystals settle in the utricle, the part of the inner ear they came from. Once they’re out of the canal, the spinning can ease.</p>
+            </div>
+          </div>
+          <div class="ear-scene" aria-hidden="true">
+            <div class="ear-head">
+              <canvas width="512" height="512"></canvas>
+              <div class="ear-beacon"></div>
+            </div>
+            <svg class="ear-leader"><path/><circle r="3"/></svg>
+            <div class="lens">
+              <div class="labyrinth">
+                <img src="assets/current/epley/ear.webp" alt="" width="1000" height="1000" loading="lazy">
+                <svg viewBox="0 0 600 600">
+                  <defs>
+                    <radialGradient id="halo">
+                      <stop stop-color="#fffaad" stop-opacity=".95"/>
+                      <stop offset=".48" stop-color="#ffb237" stop-opacity=".48"/>
+                      <stop offset="1" stop-color="#ffb237" stop-opacity="0"/>
+                    </radialGradient>
+                    <g id="grain">
+                      <path fill="#eda120" stroke="#985608" stroke-width="1.2" d="M-8 -3 -3 -8 5 -6 8 1 4 8 -5 7 -9 2Z"/>
+                      <path fill="#fff8cf" d="M-8 -3 -3 -8 5 -6 0 0Z"/>
+                      <path fill="#ffdc58" d="M0 0 5 -6 8 1 4 8Z"/>
+                      <path fill="#ffc034" d="M-9 2 -8 -3 0 0 -5 7Z"/>
+                    </g>
+                  </defs>
+                  <circle cx="216" cy="310" r="48" fill="#92e6f1" fill-opacity=".68" stroke="#117796" stroke-width="2"/>
+                  <path class="crystal-path" d="M345 425 A137 137 0 1 0 274 192 C251 218 274 258 232 289 Q212 300 221 326"/>
+                  <g class="otoconia">
+                    <circle fill="url(#halo)" r="52"/>
+                    <circle class="tracker" r="35"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <div class="ear-key">
+            <span>Crystals</span><span>Posterior canal</span><span>Utricle</span>
+          </div>
+          <div class="ear-steps" role="group" aria-label="Explore the Epley illustration">
+            <button aria-current="step">BPPV</button>
+            <button>Turn</button>
+            <button>Recline</button>
+            <button>Rotate</button>
+            <button>Roll</button>
+            <button>Sit up</button>
+          </div>
+          <div class="ear-note">
+            <span>Illustration only. Crystals enlarged.</span>
+            <a href="#tracking">How VertiBand helps <svg class="icon down" aria-hidden="true"><use href="#right"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section product" id="tracking" aria-labelledby="band-title">
       <div class="wrap split">
         <div class="walkthrough">
           <h2 id="band-title" class="sr-only">How VertiBand works</h2>
           <div class="turn-steps">
             <div class="turn-step copy is-current">
-              <div class="eyebrow">01 &nbsp; Positional vertigo (BPPV)</div>
-              <h3>Why the Epley<br><em>maneuver?</em></h3>
-              <p>When tiny crystals slip into an inner ear canal, turning your head can make the room seem to spin. The Epley maneuver uses a series of head movements to guide those crystals back where they belong.</p>
-            </div>
-            <div class="turn-step copy">
-              <div class="eyebrow">02 &nbsp; A first for VertiBand</div>
+              <div class="eyebrow">01 &nbsp; A first for VertiBand</div>
               <h3>Calibrate with<br><em>a single nod.</em></h3>
               <p>As you nod, the iPhone learns how the sensor sits on your forehead. Once you’re still, the app sets the starting point for each turn.</p>
             </div>
             <div class="turn-step copy">
-              <div class="eyebrow">03 &nbsp; Motion tracking</div>
+              <div class="eyebrow">02 &nbsp; Motion tracking</div>
               <h3>Your head moves.<br><em>Your phone responds.</em></h3>
               <p>The band sends each turn to your iPhone over Bluetooth. The app compares your head angle with five reference positions and says which way to adjust.</p>
             </div>
             <div class="turn-step copy">
-              <div class="eyebrow">04 &nbsp; Timing</div>
+              <div class="eyebrow">03 &nbsp; Timing</div>
               <h3>Thirty seconds,<br><em>timed for you.</em></h3>
               <p>The app times three holds during the Epley maneuver. A brief drift pauses the count. A larger or longer movement restarts it.</p>
             </div>
           </div>
           <div class="turn-track" role="group" aria-label="Jump to an explanation">
-            <button aria-current="step">Epley</button>
-            <button>Setup</button>
+            <button aria-current="step">Setup</button>
             <button>Tracking</button>
             <button>Timing</button>
           </div>
@@ -321,6 +398,7 @@
             <summary>How does VertiBand help with the Epley maneuver?</summary>
             <p>The Epley maneuver uses gravity and a sequence of head and body positions to move displaced crystals out of an inner ear canal. This can relieve the spinning caused by certain forms of BPPV. A clinician can tell you whether it’s right for you and which side is affected. <a href="https://www.hopkinsmedicine.org/health/treatment-tests-and-therapies/home-epley-maneuver">Read the Johns Hopkins guide to the Epley maneuver.</a></p>
             <p>When you’re lying back and can’t see your phone, VertiBand tracks your head angle. The iPhone app tells you which way to adjust, counts down each hold and announces the next turn.</p>
+            <p>The <a href="#device">inner ear animation</a> illustrates one possible crystal path from a <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11922715/">published simulation</a>. The band can’t detect crystals.</p>
           </details>
           <details>
             <summary>Can VertiBand tell me which ear is affected?</summary>
